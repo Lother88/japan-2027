@@ -1,0 +1,594 @@
+{
+  "stay": "Tokio 1 · Ueno",
+  "checkIn": "2027-05-08",
+  "checkOut": "2027-05-12",
+  "nights": 4,
+  "searchedAt": "2026-11-30T12:00:00.000Z",
+  "anchors": [
+    {
+      "name": "Keisei Ueno (Skyliner)",
+      "lat": 35.7112,
+      "lng": 139.7737
+    },
+    {
+      "name": "JR Ueno (Shinkansen)",
+      "lat": 35.7138,
+      "lng": 139.7773
+    },
+    {
+      "name": "Ueno-Hirokōji (línea Ginza)",
+      "lat": 35.7077,
+      "lng": 139.7729
+    }
+  ],
+  "candidates": [
+    {
+      "name": "Tabist HOTEL UENO 39",
+      "url": "https://www.booking.com/hotel/jp/tabist-ueno-39.es.html?checkin=2027-05-08&checkout=2027-05-12&group_adults=4&no_rooms=2&group_children=0&selected_currency=EUR",
+      "stars": 3,
+      "score": 8.0,
+      "reviews": 469,
+      "priceTotalEUR": 1316,
+      "roomCombo": "2 × 'Habitación Doble - 2 camas' 18 m² (2 individuales + 1 sofá cama) = 2 × 658 € (es la combinación más barata y ya es twin)",
+      "twinPriceTotalEUR": 1316,
+      "taxesIncluded": "sí",
+      "freeCancel": "Sí, gratis antes del 7 de mayo de 2027",
+      "breakfast": "No incluido (la página no ofrece desayuno en la tarifa)",
+      "coinLaundry": "no indicado",
+      "lat": 35.710041,
+      "lng": 139.7756725,
+      "distM": {
+        "Keisei Ueno (Skyliner)": 220,
+        "JR Ueno (Shinkansen)": 443,
+        "Ueno-Hirokōji (línea Ginza)": 361
+      },
+      "walkMin": {
+        "Keisei Ueno (Skyliner)": 4,
+        "JR Ueno (Shinkansen)": 7,
+        "Ueno-Hirokōji (línea Ginza)": 6
+      },
+      "notes": "2 × 'Habitación Doble - 2 camas' 18 m² (2 individuales + 1 sofá cama) = 2 × 658 € = 1.316 € con cancelación gratis; quedan 3. El 13 nov 2026 eran 1.054 € (y 998 € en el bloque recomendado), ahora sin descuentos: sube 262 €. La otra opción es una familiar deluxe (1 unidad) por 1.558-1.796 €. Puntuación de ubicación 9,4. Pocas opiniones (469)."
+    },
+    {
+      "name": "Tosei Hotel Cocone Ueno",
+      "url": "https://www.booking.com/hotel/jp/toseihoterukokoneshang-ye.es.html?checkin=2027-05-08&checkout=2027-05-12&group_adults=4&no_rooms=2&group_children=0&selected_currency=EUR",
+      "stars": 3,
+      "score": 8.4,
+      "reviews": 1997,
+      "priceTotalEUR": 874,
+      "roomCombo": "2 × doble de 11 m² con cama doble pequeña (semidoble) = 2 × 437 € - NO es twin",
+      "twinPriceTotalEUR": 1338,
+      "taxesIncluded": "no indicado",
+      "freeCancel": "Sí, gratis antes del 6 de mayo de 2027",
+      "breakfast": "No incluido (con desayuno 2 × twin = 1.444 €)",
+      "coinLaundry": "sí",
+      "lat": 35.710032,
+      "lng": 139.776996,
+      "distM": {
+        "Keisei Ueno (Skyliner)": 325,
+        "JR Ueno (Shinkansen)": 420,
+        "Ueno-Hirokōji (línea Ginza)": 452
+      },
+      "walkMin": {
+        "Keisei Ueno (Skyliner)": 5,
+        "JR Ueno (Shinkansen)": 7,
+        "Ueno-Hirokōji (línea Ginza)": 7
+      },
+      "notes": "2 × 'Doble de 14 m² con 2 camas individuales - No fumadores' = 2 × 669 € = 1.338 € (10 disponibles). Twin 19 m² con tatami a 729 €/hab (2 disponibles) = 1.458 €; deluxe 17 m² con 2 camas + sofá cama a 840 €/hab. Oferta Black Friday -43 % (reservable hasta el 2 dic 2026); el % se aplica sobre un precio de referencia más alto: el total real es 1.338 €. Lavadora y secadora citadas en comentarios de huéspedes (no confirmado que sean de monedas). Bandera roja: habitaciones pequeñas (11 m² las dobles, 14 m² el twin). Puntuación de ubicación 9,4. La página muestra 'Se pueden aplicar otros cargos' bajo el precio (no dice 'Incluye impuestos y cargos')."
+    },
+    {
+      "name": "Hotel New Ueno",
+      "url": "https://www.booking.com/hotel/jp/new-ueno.es.html?checkin=2027-05-08&checkout=2027-05-12&group_adults=4&no_rooms=2&group_children=0&selected_currency=EUR",
+      "stars": 3,
+      "score": 8.0,
+      "reviews": 1142,
+      "priceTotalEUR": 1510,
+      "roomCombo": "2 × Habitación Doble - No fumadores (1 cama doble) = 2 × 755 € - NO es twin",
+      "twinPriceTotalEUR": 1684,
+      "taxesIncluded": "no indicado",
+      "freeCancel": "Sí, todas las tarifas vistas el 30 nov 2026 tienen cancelación gratis (no se anotó la fecha límite)",
+      "breakfast": "No incluido (con desayuno 2 × twin económica = 1.854 €)",
+      "coinLaundry": "no indicado",
+      "lat": 35.71286793826275,
+      "lng": 139.77746151387691,
+      "distM": {
+        "Keisei Ueno (Skyliner)": 387,
+        "JR Ueno (Shinkansen)": 105,
+        "Ueno-Hirokōji (línea Ginza)": 707
+      },
+      "walkMin": {
+        "Keisei Ueno (Skyliner)": 6,
+        "JR Ueno (Shinkansen)": 2,
+        "Ueno-Hirokōji (línea Ginza)": 11
+      },
+      "notes": "2 × 'Económica con 2 camas individuales - No fumadores' = 2 × 842 € = 1.684 € (solo quedan 2 no fumadores); twin estándar no fumadores 2 × 871 € = 1.742 €. Evitar las versiones de fumadores. El 30 nov 2026 ya no aparecen las ofertas de colaborador del 13 nov: son tarifas directas con descuento Genius del 10 %. Sube 493 € respecto a los 1.191 € del 13 nov. Puntuación de ubicación 8,8. La página muestra 'Se pueden aplicar otros cargos' bajo el precio (no dice 'Incluye impuestos y cargos')."
+    },
+    {
+      "name": "Mitsui Garden Hotel Ueno",
+      "url": "https://www.booking.com/hotel/jp/mitsui-garden-ueno.es.html?checkin=2027-05-08&checkout=2027-05-12&group_adults=4&no_rooms=2&group_children=0&selected_currency=EUR",
+      "stars": 4,
+      "score": 8.5,
+      "reviews": 2371,
+      "priceTotalEUR": 1352,
+      "roomCombo": "2 × Habitación Doble Estándar 18 m² (1 cama doble) = 2 × 676 € - NO es twin",
+      "twinPriceTotalEUR": 1646,
+      "taxesIncluded": "no indicado",
+      "freeCancel": "Sí, gratis antes del 5 de mayo de 2027",
+      "breakfast": "No incluido (con desayuno 2 × Hollywood twin = 1.868 €)",
+      "coinLaundry": "sí",
+      "lat": 35.71186905559244,
+      "lng": 139.7780080139637,
+      "distM": {
+        "Keisei Ueno (Skyliner)": 396,
+        "JR Ueno (Shinkansen)": 224,
+        "Ueno-Hirokōji (línea Ginza)": 654
+      },
+      "walkMin": {
+        "Keisei Ueno (Skyliner)": 6,
+        "JR Ueno (Shinkansen)": 4,
+        "Ueno-Hirokōji (línea Ginza)": 11
+      },
+      "notes": "2 × 'Doble Hollywood Estándar - 2 camas' 18 m² = 2 × 823 € = 1.646 € (camas individuales juntas, 6 disponibles). Twin de camas separadas ('estilo separado') 22 m² = 2 × 971 € = 1.942 €. Descuento del 19 % sobre el precio de referencia, sin etiqueta Black Friday. La página indica lavandería de autoservicio. Puntuación de ubicación 9,4. La página muestra 'Se pueden aplicar otros cargos' bajo el precio (no dice 'Incluye impuestos y cargos')."
+    },
+    {
+      "name": "Tosei Hotel Cocone Ueno Okachimachi",
+      "url": "https://www.booking.com/hotel/jp/tosei-hotel-cocone-ueno-okachimachi.es.html?checkin=2027-05-08&checkout=2027-05-12&group_adults=4&no_rooms=2&group_children=0&selected_currency=EUR",
+      "stars": 3,
+      "score": 8.5,
+      "reviews": 1977,
+      "priceTotalEUR": 1086,
+      "roomCombo": "2 × Habitación Doble (1 cama doble, m² no indicados) = 2 × 543 € - NO es twin",
+      "twinPriceTotalEUR": null,
+      "taxesIncluded": "no indicado",
+      "freeCancel": "Sí, gratis antes del 6 de mayo de 2027",
+      "breakfast": "No incluido (con desayuno 2 × doble = 1.152 €)",
+      "coinLaundry": "no indicado",
+      "lat": 35.706447,
+      "lng": 139.773145,
+      "distM": {
+        "Keisei Ueno (Skyliner)": 531,
+        "JR Ueno (Shinkansen)": 900,
+        "Ueno-Hirokōji (línea Ginza)": 141
+      },
+      "walkMin": {
+        "Keisei Ueno (Skyliner)": 9,
+        "JR Ueno (Shinkansen)": 15,
+        "Ueno-Hirokōji (línea Ginza)": 2
+      },
+      "notes": "Sin 2 × twin el 30 nov 2026: solo queda 1 'Doble con 2 camas moderna y de estilo japonés con baño privado' (2 individuales + sofá cama) a 710 €; combo doble + twin = 543 + 710 = 1.253 €. Descuento Genius del 10 %. El 13 nov el 2 × twin costaba 1.290 €. Puntuación de ubicación 9,6 (la más alta de la lista). La página solo menciona 'servicio de lavandería'. La página muestra 'Se pueden aplicar otros cargos' bajo el precio (no dice 'Incluye impuestos y cargos')."
+    },
+    {
+      "name": "APA Hotel Keisei Ueno Ekimae Minami",
+      "url": "https://www.booking.com/hotel/jp/apa-keisei-ueno-ekimae-minami.es.html?checkin=2027-05-08&checkout=2027-05-12&group_adults=4&no_rooms=2&group_children=0&selected_currency=EUR",
+      "stars": 3,
+      "score": 8.5,
+      "reviews": 238,
+      "priceTotalEUR": 894,
+      "roomCombo": "2 × Standard Room (2 adultos) con 1 cama doble, no fumadores = 2 × 447 € - NO es twin (m² no indicados)",
+      "twinPriceTotalEUR": 1768,
+      "taxesIncluded": "sí",
+      "freeCancel": "Sí, gratis antes del 7 de mayo de 2027",
+      "breakfast": "No incluido (con desayuno la doble sube a 541 €/hab y el twin a 978 €/hab)",
+      "coinLaundry": "no indicado",
+      "lat": 35.7086873,
+      "lng": 139.7727959,
+      "distM": {
+        "Keisei Ueno (Skyliner)": 291,
+        "JR Ueno (Shinkansen)": 699,
+        "Ueno-Hirokōji (línea Ginza)": 110
+      },
+      "walkMin": {
+        "Keisei Ueno (Skyliner)": 5,
+        "JR Ueno (Shinkansen)": 11,
+        "Ueno-Hirokōji (línea Ginza)": 2
+      },
+      "notes": "El único twin es 'Doble Deluxe no fumadores - 2 camas individuales' 22 m² a 884 €/hab; solo quedan 2 -> 2 × twin = 1.768 €. Combo doble + twin = 1.331 €. Oferta para reservas anticipadas (-15 %). Puntuación de ubicación 9,4. Pocas opiniones (238)."
+    },
+    {
+      "name": "Hotel Paul House",
+      "url": "https://www.booking.com/hotel/jp/tsubaki-tokyo.es.html?checkin=2027-05-08&checkout=2027-05-12&group_adults=4&no_rooms=2&group_children=0&selected_currency=EUR",
+      "stars": 3,
+      "score": 9.2,
+      "reviews": 1051,
+      "priceTotalEUR": 762,
+      "roomCombo": "2 × Habitación Doble Económica (1 cama doble, m² no indicados) = 2 × 381 € - NO es twin; 722 € no reembolsable",
+      "twinPriceTotalEUR": 1113,
+      "taxesIncluded": "no indicado",
+      "freeCancel": "Sí, gratis antes del 1 de mayo de 2027 (tarifa no reembolsable más barata)",
+      "breakfast": "No incluido",
+      "coinLaundry": "sí",
+      "lat": 35.7059188,
+      "lng": 139.77861269999994,
+      "distM": {
+        "Keisei Ueno (Skyliner)": 736,
+        "JR Ueno (Shinkansen)": 884,
+        "Ueno-Hirokōji (línea Ginza)": 553
+      },
+      "walkMin": {
+        "Keisei Ueno (Skyliner)": 12,
+        "JR Ueno (Shinkansen)": 14,
+        "Ueno-Hirokōji (línea Ginza)": 9
+      },
+      "notes": "Ya solo queda 1 'Doble Estándar - 2 camas' 15 m² (505 €), así que el 2 × twin más barato es esa + 1 'Doble Superior - 2 camas' 20 m² (2 individuales + sofá cama, 608 €) = 1.113 € con cancelación gratis (1.058 € no reembolsable). 2 × twin superior = 1.216 € (1.156 € no reembolsable; 3 disponibles). Descuento Genius del 10 % solo en la doble económica. Lavandería citada en un comentario de huésped (sin confirmar que sea de monedas). Puntuación de ubicación 9,1; mejor nota global de la lista. La página muestra 'Se pueden aplicar otros cargos' bajo el precio (no dice 'Incluye impuestos y cargos')."
+    },
+    {
+      "name": "Best Western Hotel Fino Tokyo Akihabara",
+      "url": "https://www.booking.com/hotel/jp/best-western-hotel-fino-tokyo.es.html?checkin=2027-05-08&checkout=2027-05-12&group_adults=4&no_rooms=2&group_children=0&selected_currency=EUR",
+      "stars": 3,
+      "score": 8.5,
+      "reviews": 3334,
+      "priceTotalEUR": 760,
+      "roomCombo": "2 × Habitación Doble 15 m² (1 cama doble grande) = 2 × 380 € - NO es twin",
+      "twinPriceTotalEUR": 822,
+      "taxesIncluded": "no indicado",
+      "freeCancel": "Sí, gratis antes del 6 de mayo de 2027",
+      "breakfast": "No incluido (con desayuno 2 × twin = 886 €)",
+      "coinLaundry": "no indicado",
+      "lat": 35.70321615758558,
+      "lng": 139.77551294477462,
+      "distM": {
+        "Keisei Ueno (Skyliner)": 903,
+        "JR Ueno (Shinkansen)": 1188,
+        "Ueno-Hirokōji (línea Ginza)": 552
+      },
+      "walkMin": {
+        "Keisei Ueno (Skyliner)": 15,
+        "JR Ueno (Shinkansen)": 19,
+        "Ueno-Hirokōji (línea Ginza)": 9
+      },
+      "notes": "2 × 'Doble - 2 camas' 16 m² = 2 × 411 € = 822 € (5 disponibles); twin superior 18 m² = 2 × 426 = 852 €. Oferta Black Friday -33 % (reservable hasta el 2 dic 2026); el % se aplica sobre un precio de referencia más alto: el total real es 822 €. Está al sur (zona Suehirocho/Akihabara): fuera del radio de 1 km de JR Ueno, pero cerca de la línea Ginza. Puntuación de ubicación 8,7. La página muestra 'Se pueden aplicar otros cargos' bajo el precio (no dice 'Incluye impuestos y cargos')."
+    },
+    {
+      "name": "LANDABOUT TOKYO",
+      "url": "https://www.booking.com/hotel/jp/landabout.es.html?checkin=2027-05-08&checkout=2027-05-12&group_adults=4&no_rooms=2&group_children=0&selected_currency=EUR",
+      "stars": 3,
+      "score": 8.7,
+      "reviews": 3680,
+      "priceTotalEUR": 896,
+      "roomCombo": "2 × Habitación Doble compacta (1 cama doble) con desayuno = 2 × 448 € - NO es twin; 840 € no reembolsable",
+      "twinPriceTotalEUR": 930,
+      "taxesIncluded": "no indicado",
+      "freeCancel": "Sí, gratis antes del 7 de mayo de 2027 (no reembolsable más barata)",
+      "breakfast": "Incluido en todas las tarifas",
+      "coinLaundry": "no indicado",
+      "lat": 35.721815,
+      "lng": 139.780563,
+      "distM": {
+        "Keisei Ueno (Skyliner)": 1333,
+        "JR Ueno (Shinkansen)": 939,
+        "Ueno-Hirokōji (línea Ginza)": 1715
+      },
+      "walkMin": {
+        "Keisei Ueno (Skyliner)": 22,
+        "JR Ueno (Shinkansen)": 15,
+        "Ueno-Hirokōji (línea Ginza)": 28
+      },
+      "notes": "2 × 'Doble Pequeña - 2 camas' (m² no indicados) = 2 × 465 € = 930 € con desayuno y cancelación gratis; 872 € no reembolsable. Twin estándar = 2 × 505 = 1.010 €. Alternativa: 1 'Habitación comunicada (doble con 2 camas + doble con 2 camas)' con 4 camas individuales, 829 € para 4 con desayuno (779 € no reembolsable). Oferta Black Friday -30 % (reservable hasta el 2 dic 2026); el % se aplica sobre un precio de referencia más alto: el total real es 930 €. Está en Uguisudani, al norte: lejos de Keisei Ueno y de Ueno-Hirokōji a pie. Puntuación de ubicación 9,0. La página muestra 'Se pueden aplicar otros cargos' bajo el precio (no dice 'Incluye impuestos y cargos')."
+    },
+    {
+      "name": "Candeo Hotels Ueno Park",
+      "url": "https://www.booking.com/hotel/jp/candeo-hotels-ueno-park.es.html?checkin=2027-05-08&checkout=2027-05-12&group_adults=4&no_rooms=2&group_children=0&selected_currency=EUR",
+      "stars": 3,
+      "score": 7.7,
+      "reviews": 1865,
+      "priceTotalEUR": 832,
+      "roomCombo": "2 × Doble Hollywood - 2 camas - No fumadores 16 m² (camas individuales juntas) = 2 × 416 €",
+      "twinPriceTotalEUR": 864,
+      "taxesIncluded": "no indicado",
+      "freeCancel": "Sí, gratis antes del 7 de mayo de 2027",
+      "breakfast": "No incluido (con desayuno 2 × Hollywood twin = 930 €)",
+      "coinLaundry": "sí",
+      "lat": 35.7217929159539,
+      "lng": 139.77983325719833,
+      "distM": {
+        "Keisei Ueno (Skyliner)": 1302,
+        "JR Ueno (Shinkansen)": 918,
+        "Ueno-Hirokōji (línea Ginza)": 1687
+      },
+      "walkMin": {
+        "Keisei Ueno (Skyliner)": 21,
+        "JR Ueno (Shinkansen)": 15,
+        "Ueno-Hirokōji (línea Ginza)": 27
+      },
+      "notes": "Twin de camas separadas: 2 × 'Doble - No fumadores - 2 camas' 17 m² = 2 × 432 € = 864 € (3 disponibles); twin superior 19 m² = 896 € (2 disponibles). Del Hollywood twin quedan 5. Descuento del 32 % sobre el precio de referencia en los twin, sin etiqueta Black Friday. Lavadoras en la 3.ª planta según un comentario de huésped. Está en Negishi/Uguisudani, al norte: lejos de Keisei Ueno y de Ueno-Hirokōji a pie. Puntuación de ubicación 8,1. La página muestra 'Se pueden aplicar otros cargos' bajo el precio (no dice 'Incluye impuestos y cargos')."
+    },
+    {
+      "name": "Villa Fontaine Tokyo Ueno Okachimachi",
+      "url": "https://www.booking.com/hotel/jp/villa-fontaine-ueno.es.html?checkin=2027-05-08&checkout=2027-05-12&group_adults=4&no_rooms=2&group_children=0&selected_currency=EUR",
+      "stars": 3,
+      "score": 8.1,
+      "reviews": 715,
+      "priceTotalEUR": 950,
+      "roomCombo": "2 × Habitación Doble - No fumadores - 2 camas (twin) 16 m² = 2 × 475 €",
+      "twinPriceTotalEUR": 950,
+      "taxesIncluded": "no indicado",
+      "freeCancel": "Sí, gratis antes del 6 de mayo de 2027",
+      "breakfast": "No incluido (+9 €)",
+      "coinLaundry": "sí",
+      "lat": 35.70540280078874,
+      "lng": 139.78179989757336,
+      "distM": {
+        "Keisei Ueno (Skyliner)": 975,
+        "JR Ueno (Shinkansen)": 1018,
+        "Ueno-Hirokōji (línea Ginza)": 843
+      },
+      "walkMin": {
+        "Keisei Ueno (Skyliner)": 16,
+        "JR Ueno (Shinkansen)": 17,
+        "Ueno-Hirokōji (línea Ginza)": 14
+      },
+      "notes": "2 × 475 € = 950 € (10 disponibles). Twin planta alta con vistas 495 €/hab; twin superior última planta 593 €/hab. Oferta Black Friday -35 % (reservable hasta el 2 dic 2026); el % se aplica sobre un precio de referencia más alto: el total real es 950 €. La página indica lavandería automática de monedas. Está al este (Shin-Okachimachi): ~1 km de las tres anclas. Puntuación de ubicación 8,0. La página muestra 'Se pueden aplicar otros cargos' bajo el precio (no dice 'Incluye impuestos y cargos')."
+    },
+    {
+      "name": "ICI HOTEL Ueno Shin Okachimachi",
+      "url": "https://www.booking.com/hotel/jp/ici-hotel-ueno-shinokachimachi-by-relief.es.html?checkin=2027-05-08&checkout=2027-05-12&group_adults=4&no_rooms=2&group_children=0&selected_currency=EUR",
+      "stars": 3,
+      "score": 8.4,
+      "reviews": 1755,
+      "priceTotalEUR": 996,
+      "roomCombo": "2 × Habitación Doble Estándar no fumadores (1 cama doble, m² no indicados) = 2 × 498 € - NO es twin; solo quedan 2",
+      "twinPriceTotalEUR": 1288,
+      "taxesIncluded": "no indicado",
+      "freeCancel": "Sí, gratis antes del 7 de mayo de 2027",
+      "breakfast": "No incluido (con desayuno 2 × twin = 1.418 €)",
+      "coinLaundry": "no indicado",
+      "lat": 35.706046965318556,
+      "lng": 139.7815880565529,
+      "distM": {
+        "Keisei Ueno (Skyliner)": 914,
+        "JR Ueno (Shinkansen)": 945,
+        "Ueno-Hirokōji (línea Ginza)": 806
+      },
+      "walkMin": {
+        "Keisei Ueno (Skyliner)": 15,
+        "JR Ueno (Shinkansen)": 15,
+        "Ueno-Hirokōji (línea Ginza)": 13
+      },
+      "notes": "2 × 'Doble Estándar - 2 camas - No fumadores' 18 m² = 2 × 644 € = 1.288 € (6 disponibles). Combo doble + twin = 1.142 €. Oferta Black Friday -45 % (reservable hasta el 2 dic 2026); el % se aplica sobre un precio de referencia más alto: el total real es 1.288 €. Está al este (Shin-Okachimachi). Puntuación de ubicación 8,6. La página muestra 'Se pueden aplicar otros cargos' bajo el precio (no dice 'Incluye impuestos y cargos')."
+    },
+    {
+      "name": "Sutton Place Hotel Ueno",
+      "url": "https://www.booking.com/hotel/jp/satutonpureisuhoterushang-ye.es.html?checkin=2027-05-08&checkout=2027-05-12&group_adults=4&no_rooms=2&group_children=0&selected_currency=EUR",
+      "stars": 3,
+      "score": 7.7,
+      "reviews": 2239,
+      "priceTotalEUR": 1214,
+      "roomCombo": "2 × Habitación Doble Estándar (1 cama doble, m² no indicados) = 2 × 607 € - NO es twin; 1.092 € no reembolsable",
+      "twinPriceTotalEUR": 1236,
+      "taxesIncluded": "no indicado",
+      "freeCancel": "Sí, gratis antes del 5 de mayo de 2027 (no reembolsable más barata)",
+      "breakfast": "No incluido según la tabla de tarifas",
+      "coinLaundry": "no indicado",
+      "lat": 35.714103,
+      "lng": 139.779142,
+      "distM": {
+        "Keisei Ueno (Skyliner)": 588,
+        "JR Ueno (Shinkansen)": 170,
+        "Ueno-Hirokōji (línea Ginza)": 908
+      },
+      "walkMin": {
+        "Keisei Ueno (Skyliner)": 10,
+        "JR Ueno (Shinkansen)": 3,
+        "Ueno-Hirokōji (línea Ginza)": 15
+      },
+      "notes": "2 × 'Doble Estándar - 2 camas' 17 m² = 2 × 618 € = 1.236 € con cancelación gratis; 1.112 € no reembolsable (2 × 556); 6 disponibles. También hay una suite junior para 4 (2 individuales + 2 sofás cama) a 912 € con cancelación gratis, pero es una sola habitación. Descuento Genius del 10 %. Puntuación de ubicación 8,6. La página muestra 'Se pueden aplicar otros cargos' bajo el precio (no dice 'Incluye impuestos y cargos')."
+    },
+    {
+      "name": "HOTEL LiVEMAX Ueno-Ekimae",
+      "url": "https://www.booking.com/hotel/jp/hoteruribumatukusushang-ye-yi-qian.es.html?checkin=2027-05-08&checkout=2027-05-12&group_adults=4&no_rooms=2&group_children=0&selected_currency=EUR",
+      "stars": null,
+      "score": 7.6,
+      "reviews": 284,
+      "priceTotalEUR": 694,
+      "roomCombo": "2 × Habitación Doble con cama doble pequeña (semidoble), no fumadores, m² no indicados = 2 × 347 € - NO es twin",
+      "twinPriceTotalEUR": 1260,
+      "taxesIncluded": "no indicado",
+      "freeCancel": "Sí, gratis antes del 7 de mayo de 2027 (no pagas nada hasta el 5 de mayo)",
+      "breakfast": "No incluido",
+      "coinLaundry": "no indicado",
+      "lat": 35.713449,
+      "lng": 139.780068,
+      "distM": {
+        "Keisei Ueno (Skyliner)": 627,
+        "JR Ueno (Shinkansen)": 253,
+        "Ueno-Hirokōji (línea Ginza)": 910
+      },
+      "walkMin": {
+        "Keisei Ueno (Skyliner)": 10,
+        "JR Ueno (Shinkansen)": 4,
+        "Ueno-Hirokōji (línea Ginza)": 15
+      },
+      "notes": "2 × 'Doble - No fumadores - 2 camas' = 2 × 630 € = 1.260 €; quedan 2 no fumadores (y 4 de fumadores: elegir no fumadores). Booking vende ese twin hasta para 4 personas, de ahí el precio engañoso de 1 sola habitación en el buscador. Oferta para reservas anticipadas (-16 %). Tamaño de habitación no indicado. Estrellas no mostradas. Pocas opiniones (284); puntuación de ubicación 8,1. La página muestra 'Se pueden aplicar otros cargos' bajo el precio (no dice 'Incluye impuestos y cargos')."
+    },
+    {
+      "name": "APA Hotel Ueno Ekikita",
+      "url": "https://www.booking.com/hotel/jp/apa-ueno-ekimae.es.html?checkin=2027-05-08&checkout=2027-05-12&group_adults=4&no_rooms=2&group_children=0&selected_currency=EUR",
+      "stars": 3,
+      "score": 8.0,
+      "reviews": 2665,
+      "priceTotalEUR": 698,
+      "roomCombo": "2 × Habitación Doble Estándar no fumadores (1 cama doble, m² no indicados) = 2 × 349 € - NO es twin",
+      "twinPriceTotalEUR": null,
+      "taxesIncluded": "no indicado",
+      "freeCancel": "Sí, gratis antes del 7 de mayo de 2027",
+      "breakfast": "No incluido (+10 €)",
+      "coinLaundry": "no indicado",
+      "lat": 35.71586988562654,
+      "lng": 139.78040724992752,
+      "distM": {
+        "Keisei Ueno (Skyliner)": 798,
+        "JR Ueno (Shinkansen)": 363,
+        "Ueno-Hirokōji (línea Ginza)": 1133
+      },
+      "walkMin": {
+        "Keisei Ueno (Skyliner)": 13,
+        "JR Ueno (Shinkansen)": 6,
+        "Ueno-Hirokōji (línea Ginza)": 18
+      },
+      "notes": "No hay 2 × twin: solo queda 1 'Doble Deluxe no fumadores - 2 camas individuales' 22 m² a 695 €. Combo doble + twin = 349 + 695 = 1.044 €. Oferta para reservas anticipadas (-15 %). Puntuación de ubicación 7,9. La página muestra 'Se pueden aplicar otros cargos' bajo el precio (no dice 'Incluye impuestos y cargos')."
+    },
+    {
+      "name": "Hotel Sunroute Stellar Ueno",
+      "url": "https://www.booking.com/hotel/jp/sunroute-quot-stellar-quot-ueno.es.html?checkin=2027-05-08&checkout=2027-05-12&group_adults=4&no_rooms=2&group_children=0&selected_currency=EUR",
+      "stars": 3,
+      "score": 8.5,
+      "reviews": 4271,
+      "priceTotalEUR": 922,
+      "roomCombo": "2 × Habitación Doble Pequeña no fumadores 16 m² (1 cama doble) = 2 × 461 € - NO es twin",
+      "twinPriceTotalEUR": null,
+      "taxesIncluded": "no indicado",
+      "freeCancel": "Sí, gratis antes del 5 de mayo de 2027",
+      "breakfast": "No incluido",
+      "coinLaundry": "sí",
+      "lat": 35.7135958,
+      "lng": 139.7781484,
+      "distM": {
+        "Keisei Ueno (Skyliner)": 482,
+        "JR Ueno (Shinkansen)": 80,
+        "Ueno-Hirokōji (línea Ginza)": 809
+      },
+      "walkMin": {
+        "Keisei Ueno (Skyliner)": 8,
+        "JR Ueno (Shinkansen)": 1,
+        "Ueno-Hirokōji (línea Ginza)": 13
+      },
+      "notes": "Sin habitaciones twin para estas fechas: solo dobles (16 m² a 461 €/hab, 17 m² a 514 €/hab). Junto a JR Ueno. Lavadora y secadora en el hotel según un comentario de huésped. Puntuación de ubicación 9,2. Vigilar por si liberan twins. La página muestra 'Se pueden aplicar otros cargos' bajo el precio (no dice 'Incluye impuestos y cargos')."
+    },
+    {
+      "name": "hotel MONday Premium Ueno Okachimachi",
+      "url": "https://www.booking.com/hotel/jp/hotel-monday-urno-okachimachi.es.html?checkin=2027-05-08&checkout=2027-05-12&group_adults=4&no_rooms=2&group_children=0&selected_currency=EUR",
+      "stars": 4,
+      "score": 8.6,
+      "reviews": 1719,
+      "priceTotalEUR": 1626,
+      "roomCombo": "2 × Habitación estándar con 2 camas individuales y cama supletoria (twin) 18 m² = 2 × 813 €",
+      "twinPriceTotalEUR": 1626,
+      "taxesIncluded": "no indicado",
+      "freeCancel": "Sí, gratis antes del 7 de mayo de 2027 (no reembolsable más barata)",
+      "breakfast": "No incluido (con desayuno 2 × 901 = 1.802 €)",
+      "coinLaundry": "no indicado",
+      "lat": 35.70531784852726,
+      "lng": 139.77631443187715,
+      "distM": {
+        "Keisei Ueno (Skyliner)": 695,
+        "JR Ueno (Shinkansen)": 947,
+        "Ueno-Hirokōji (línea Ginza)": 406
+      },
+      "walkMin": {
+        "Keisei Ueno (Skyliner)": 11,
+        "JR Ueno (Shinkansen)": 15,
+        "Ueno-Hirokōji (línea Ginza)": 7
+      },
+      "notes": "2 × 813 € = 1.626 € con cancelación gratis; 1.464 € no reembolsable (2 × 732). Oferta Black Friday -50 % (reservable hasta el 2 dic 2026); el % se aplica sobre un precio de referencia más alto: el total real es 1.626 €. La tarifa no reembolsable marca -55 % sin etiqueta. Ya no aparece la oferta de colaborador de 609 €/hab del 13 nov. Twin deluxe 21 m² = 933 €/hab. Puntuación de ubicación 9,2. La página muestra 'Se pueden aplicar otros cargos' bajo el precio (no dice 'Incluye impuestos y cargos')."
+    },
+    {
+      "name": "Hotel Comfact",
+      "url": "https://www.booking.com/hotel/jp/shang-ye-kang-fu-jiu-dian.es.html?checkin=2027-05-08&checkout=2027-05-12&group_adults=4&no_rooms=2&group_children=0&selected_currency=EUR",
+      "stars": 3,
+      "score": 7.1,
+      "reviews": 582,
+      "priceTotalEUR": 722,
+      "roomCombo": "2 × Habitación Doble Estándar - 2 camas (twin) 15 m² = 2 × 361 €",
+      "twinPriceTotalEUR": 722,
+      "taxesIncluded": "no indicado",
+      "freeCancel": "Sí, gratis antes del 1 de mayo de 2027 (no reembolsable más barata)",
+      "breakfast": "No incluido (con desayuno y cancelación gratis 2 × 407 = 814 €)",
+      "coinLaundry": "no indicado",
+      "lat": 35.717837366049,
+      "lng": 139.781980889989,
+      "distM": {
+        "Keisei Ueno (Skyliner)": 1051,
+        "JR Ueno (Shinkansen)": 617,
+        "Ueno-Hirokōji (línea Ginza)": 1394
+      },
+      "walkMin": {
+        "Keisei Ueno (Skyliner)": 17,
+        "JR Ueno (Shinkansen)": 10,
+        "Ueno-Hirokōji (línea Ginza)": 23
+      },
+      "notes": "2 × 361 € = 722 € con cancelación gratis; 614 € no reembolsable (2 × 307); 5 disponibles. NO cumple el mínimo de nota (7,1 < 7,5) y la puntuación de ubicación es 7,4: descartado de los tops. La página muestra 'Se pueden aplicar otros cargos' bajo el precio (no dice 'Incluye impuestos y cargos')."
+    }
+  ],
+  "tops": {
+    "dinero": [
+      {
+        "name": "Best Western Hotel Fino Tokyo Akihabara",
+        "why": "El 2 × twin más barato con nota >= 7,5: 822 € por 2 twin de 16 m² con nota 8,5 y cancelación gratis (Black Friday); al sur, a unos 9 min de Ueno-Hirokōji."
+      },
+      {
+        "name": "Candeo Hotels Ueno Park",
+        "why": "864 € con camas separadas de 17 m² (832 € en Hollywood twin); a cambio está en Uguisudani, fuera de la zona a pie de Keisei Ueno."
+      },
+      {
+        "name": "LANDABOUT TOKYO",
+        "why": "930 € por 2 × twin con desayuno y cancelación gratis (872 € no reembolsable), nota 8,7; ubicado en Uguisudani."
+      },
+      {
+        "name": "Villa Fontaine Tokyo Ueno Okachimachi",
+        "why": "950 € por 2 × twin 16 m², nota 8,1 y lavandería de monedas confirmada en la página."
+      },
+      {
+        "name": "Hotel Paul House",
+        "why": "1.113 € por 1 twin de 15 m² + 1 twin superior de 20 m² (ya solo queda 1 twin estándar), con la mejor nota de la lista, 9,2."
+      }
+    ],
+    "calidadPrecio": [
+      {
+        "name": "Best Western Hotel Fino Tokyo Akihabara",
+        "why": "822 € por 2 × twin 16 m², nota 8,5 con 3.334 opiniones; es el más barato y baja 128 € respecto al 13 nov. Más lejos de JR Ueno para la salida en Shinkansen."
+      },
+      {
+        "name": "Hotel Paul House",
+        "why": "Nota 9,2 y ubicación 9,1 por 1.113 € (twin 15 m² + twin superior 20 m²); solo queda 1 twin estándar."
+      },
+      {
+        "name": "LANDABOUT TOKYO",
+        "why": "Desayuno incluido y nota 8,7 por 930 €; pierde puestos solo por estar en Uguisudani."
+      },
+      {
+        "name": "Villa Fontaine Tokyo Ueno Okachimachi",
+        "why": "950 € por 2 × twin 16 m² con lavandería de monedas y 10 twin disponibles; nota 8,1 y ~1 km de las tres anclas."
+      },
+      {
+        "name": "Tabist HOTEL UENO 39",
+        "why": "1.316 € con impuestos incluidos por 2 × twin de 18 m² a ~4 min de Keisei Ueno y ~7 de JR Ueno; ha subido 262 € y su nota (8,0) tiene pocas opiniones."
+      }
+    ],
+    "ubicacion": [
+      {
+        "name": "Tabist HOTEL UENO 39",
+        "why": "El más equilibrado respecto a las tres anclas: ~4 min de Keisei Ueno, ~7 de JR Ueno y ~6 de Ueno-Hirokōji; 1.316 € en 2 × twin."
+      },
+      {
+        "name": "Tosei Hotel Cocone Ueno",
+        "why": "Entre Keisei Ueno (~5 min) y JR Ueno (~7 min), ubicación 9,4; twin de solo 14 m² a 1.338 € (Black Friday)."
+      },
+      {
+        "name": "Hotel New Ueno",
+        "why": "A ~2 min de JR Ueno y ~6 de Keisei Ueno, pero ahora 1.684 € en 2 × twin económica (solo quedan 2 no fumadores)."
+      },
+      {
+        "name": "Mitsui Garden Hotel Ueno",
+        "why": "4 estrellas a ~4 min de JR Ueno y ~6 de Keisei Ueno, con lavandería de autoservicio; 1.646 € en Hollywood twin."
+      },
+      {
+        "name": "APA Hotel Keisei Ueno Ekimae Minami",
+        "why": "A ~5 min de Keisei Ueno y ~2 de Ueno-Hirokōji, con impuestos incluidos; el twin deluxe de 22 m² sale a 1.768 € y solo quedan 2. Sustituye a Tosei Cocone Okachimachi, que ya solo tiene 1 twin."
+      }
+    ]
+  },
+  "caveats": [
+    "Precios releídos en Booking.com (sitio en español, EUR) el 30 nov 2026 con la sesión de Booking del usuario iniciada (Genius nivel 1: los precios Genius solo los ve esa cuenta) para 8-12 may 2027, 4 adultos en 2 habitaciones; la primera lectura, del 13 nov 2026, fue sin iniciar sesión. Hay ofertas Black Friday activas, reservables hasta el 2 dic 2026 (estancias hasta el 31 dic 2027). Los precios cambian a diario.",
+    "priceTotalEUR = combinación de 2 habitaciones más barata con cancelación gratis, que a menudo NO es twin; twinPriceTotalEUR = total real de 2 habitaciones con camas separadas con cancelación gratis (de distinto tipo si solo queda 1 de un tipo). Las tarifas no reembolsables figuran en notes.",
+    "Impuestos: casi todas las fichas muestran 'Se pueden aplicar otros cargos' en lugar de 'Incluye impuestos y cargos'; no pude confirmar qué cargo queda fuera, por eso figura 'no indicado'. Solo Tabist HOTEL UENO 39 y APA Keisei Ueno Ekimae Minami muestran 'Incluye impuestos y cargos'.",
+    "El 13 nov 2026 el precio del buscador no siempre coincidía con el de la ficha (LiVEMAX vendía 1 twin para 4, MONday tenía una oferta de colaborador y Tabist un bloque recomendado de 998 €). Los totales del 30 nov 2026 salen de la tabla de tarifas de cada ficha: LiVEMAX 2 × twin no fumadores = 1.260 €, MONday 1.626 € con cancelación gratis, Tabist 1.316 €.",
+    "Cambios respecto al 13 nov 2026 (2 × twin): bajan Best Western Fino (950 → 822 €), Sutton Place (1.308 → 1.236 €), APA Keisei Ueno Ekimae Minami (1.848 → 1.768 €) y Villa Fontaine (1.008 → 950 €); suben Tabist (1.054 → 1.316 €) y Hotel New Ueno (1.191 → 1.684 €). Tosei Cocone Ueno Okachimachi ya solo tiene 1 twin y Hotel Paul House solo 1 twin estándar.",
+    "Lavandería de monedas: 'sí' solo está confirmado por texto de la ficha en Villa Fontaine (monedas) y Mitsui Garden (autoservicio); en Tosei Cocone Ueno, Candeo, Paul House y Sunroute Stellar procede de comentarios de huéspedes. 'no indicado' significa que la ficha solo menciona 'servicio de lavandería' o nada.",
+    "Distancias en línea recta (haversine) desde las coordenadas de la ficha de Booking; minutos a pie = metros × 1,3 / 80. Las coordenadas de las anclas son las aproximadas del encargo, no verificadas en un mapa.",
+    "Tamaño de habitación 'no indicado' cuando la ficha no lo muestra (twin pequeño de LANDABOUT, dobles estándar de APA, LiVEMAX).",
+    "Sin 2 × twin disponible para estas fechas en hoteles muy bien situados: Hotel Sunroute Stellar Ueno (2 × doble 922 €), Tosei Cocone Ueno Okachimachi y APA Hotel Ueno Ekikita (1 solo twin cada uno). Vistos solo en el buscador el 13 nov 2026, sin twin: Hotel Resol Ueno (2 × doble 1.266 €) y Dormy Inn Ueno Okachimachi (2 × semidoble 1.223 €).",
+    "Vistos solo en el buscador el 13 nov 2026, sin abrir ficha ni releer el 30 nov: WASHINGTON R&B Hotel Ueno Hirokoji (4 habitaciones individuales 980 €, nota 8,8: camas separadas pero 4 cuartos), NOHGA HOTEL UENO TOKYO (2.464 € doble + twin, nota 9,1), Four Points Flex by Sheraton Tokyo Ueno (1.430 € doble + twin, nota 7,6), Hotel Marutani (820 €, cuarto japonés + triple, nota 7,5), Hotel New Green Okachimachi (1.051 €, nota 7,1), Centurion Hotel&Spa Ueno Station (2.089 €). Los MIMARU y Toki Stay son un único apartamento/cuarto familiar para 4, descartados.",
+    "Hotel Comfact queda fuera de los tops por nota 7,1 (< 7,5). Candeo y LANDABOUT están a ~15 min a pie de JR Ueno y ~21-28 min de Keisei Ueno y Ueno-Hirokōji: la llegada con maletas sería en taxi o un tramo en JR desde Uguisudani.",
+    "Sin bloqueos ni captcha; 18 fichas de hotel abiertas el 13 nov 2026 y releídas el 30 nov 2026. No se inició ninguna reserva."
+  ]
+}
