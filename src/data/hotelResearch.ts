@@ -2,13 +2,18 @@
  * Búsqueda de hoteles — tres listas de cinco hoteles por estancia (por precio, calidad-precio
  * y ubicación), la opción propuesta para cada una y la ficha completa de todo lo revisado.
  *
- * Fuentes: los JSON de src/data/hoteles/ (copia sin tocar de docs/hoteles-datos/, uno por
- * estancia, tal y como salieron de la búsqueda en Booking) y los textos del informe
- * docs/hoteles-top5-2027.html (docs/hoteles-datos/build-report.mjs), del que se porta la
+ * Fuentes: los JSON de src/data/hoteles/ (copia sin tocar de los de docs/hoteles-datos/, uno
+ * por estancia, tal y como salieron de la búsqueda en Booking del 13 nov 2026) y los textos del
+ * informe docs/hoteles-top5-2027.html (docs/hoteles-datos/build-report.mjs), del que se porta la
  * lógica: precio mostrado, emparejado de cada puesto con su ficha, minutos a pie y totales.
  *
- * Es un documento de trabajo con precios de un día concreto: no hay nada reservado. Las
- * zonas elegidas por estancia siguen en hotels.ts; aquí van los hoteles candidatos.
+ * Este módulo exporta el modelo, el constructor (`buildHotelResearch`) y la versión del 13 nov
+ * 2026 (`hotelResearch`, página /hoteles/). La relectura de precios del 30 nov 2026 vive en
+ * hotelResearchV2.ts, con sus propios JSON (src/data/hoteles-v2/) y propuestas, y reutiliza
+ * este constructor y los datos fijos de cada estancia (`STAYS`).
+ *
+ * Es un documento de trabajo con precios de un día concreto: en esta versión no hay nada
+ * reservado. Las zonas elegidas por estancia siguen en hotels.ts; aquí van los hoteles candidatos.
  */
 
 import kanazawaFile from './hoteles/kanazawa.json'
@@ -179,7 +184,7 @@ interface RawTop {
   readonly why: string
 }
 
-interface RawRyokan {
+export interface RawRyokan {
   readonly url?: string
   readonly available?: string | null
   readonly priceTotalEUR?: number | null
@@ -190,7 +195,7 @@ interface RawRyokan {
   readonly notes?: string | null
 }
 
-interface RawStay {
+export interface RawStay {
   readonly checkIn: string
   readonly checkOut: string
   readonly nights: number
@@ -216,7 +221,17 @@ const RANKINGS: readonly (Ranking & { readonly source: keyof RawStay['tops'] })[
   { key: 'ubicacion', source: 'ubicacion', label: 'Por ubicación', hint: 'Lo que mejor encaja con el itinerario' },
 ]
 
-interface StayMeta {
+/** Propuesta de una estancia: `match` es el nombre de la ficha y `price`, la tarifa exacta elegida. */
+export interface StayPick {
+  readonly match: string
+  readonly price: number
+  readonly room: string
+  readonly why: string
+  readonly alt: string
+}
+
+/** Lo que el constructor necesita de cada estancia: su fichero, sus textos fijos y la propuesta. */
+export interface StayMeta {
   readonly id: string
   readonly file: RawStay
   readonly title: string
@@ -226,18 +241,16 @@ interface StayMeta {
   readonly why: string
   /** Etiquetas cortas de los puntos a pie, por orden de `anchors` del fichero. */
   readonly short: readonly string[]
-  /** Opción propuesta: `match` es el nombre de la ficha y `price`, la tarifa exacta elegida. */
-  readonly pick: {
-    readonly match: string
-    readonly price: number
-    readonly room: string
-    readonly why: string
-    readonly alt: string
-  }
+  /** Opción propuesta con su tarifa exacta. */
+  readonly pick: StayPick
 }
 
-/** Estancias en el orden del itinerario. */
-const STAYS: readonly StayMeta[] = [
+/**
+ * Estancias en el orden del itinerario, con los ficheros y las propuestas del 13 nov 2026.
+ * hotelResearchV2.ts reutiliza los textos fijos (título, ubicación, puntos a pie) y cambia
+ * `file` y `pick`.
+ */
+export const STAYS: readonly StayMeta[] = [
   {
     id: 'tokio1',
     file: tokio1File,
@@ -502,13 +515,18 @@ function toRyokan(raw: RawRyokan | undefined): RyokanResearch | undefined {
   }
 }
 
-const stays = STAYS.map(toStay)
-
-export const hotelResearch: HotelResearch = {
-  // Las fechas ISO en UTC ordenan igual como texto: la primera es la búsqueda más antigua
-  searchedAt: STAYS.flatMap((meta) => (meta.file.searchedAt ? [meta.file.searchedAt] : [])).sort()[0] ?? '',
-  rankings: RANKINGS.map(toRanking),
-  stays,
-  summary: toSummary(stays),
-  ryokan: toRyokan(STAYS.map((meta) => meta.file.takaragawa).find(Boolean)),
+/** El modelo que pinta la página a partir de las estancias (en el orden del itinerario). */
+export function buildHotelResearch(metas: readonly StayMeta[]): HotelResearch {
+  const stays = metas.map(toStay)
+  return {
+    // Las fechas ISO en UTC ordenan igual como texto: la primera es la búsqueda más antigua
+    searchedAt: metas.flatMap((meta) => (meta.file.searchedAt ? [meta.file.searchedAt] : [])).sort()[0] ?? '',
+    rankings: RANKINGS.map(toRanking),
+    stays,
+    summary: toSummary(stays),
+    ryokan: toRyokan(metas.map((meta) => meta.file.takaragawa).find(Boolean)),
+  }
 }
+
+/** Búsqueda del 13 nov 2026 (página /hoteles/). */
+export const hotelResearch: HotelResearch = buildHotelResearch(STAYS)
