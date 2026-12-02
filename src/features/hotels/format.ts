@@ -12,6 +12,13 @@ export function euros(amount: number | null | undefined): string {
   return isNumber(amount) ? `${Math.round(amount).toLocaleString('es-ES')}${NBSP}€` : '—'
 }
 
+/** Diferencia con signo: '+38 €' · '−24 €' (signo menos tipográfico) · '0 €'. */
+export function signedEuros(amount: number): string {
+  const rounded = Math.round(amount)
+  const sign = rounded > 0 ? '+' : rounded < 0 ? '−' : ''
+  return `${sign}${euros(Math.abs(rounded))}`
+}
+
 /** Nota con un decimal y coma: 8 → '8,0'; '—' sin dato. */
 export function score(value: number | null | undefined): string {
   return isNumber(value) ? value.toLocaleString('es-ES', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) : '—'

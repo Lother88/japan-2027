@@ -114,6 +114,16 @@ export function buildMapStyle(base: StyleSpecification, mode: ThemeMode): StyleS
   }
 }
 
+/**
+ * Estilo de los mapas de zona de /hoteles-mapa/ (features/hotels/hotelMap.ts): el mapa base
+ * recoloreado, sin la ruta y sin ocultar rótulos (a escala de barrio los nombres orientan).
+ * Pura, como `buildMapStyle`.
+ */
+export function buildZoneStyle(base: StyleSpecification, mode: ThemeMode): StyleSpecification {
+  const palette = BASEMAP_PALETTE[mode]
+  return { ...base, layers: base.layers.map((l) => recolor(l, palette)) }
+}
+
 const cache = new Map<ThemeMode, Promise<StyleSpecification>>()
 
 /** Descarga (una vez por tema) el estilo del proveedor. Un fallo no queda cacheado. */
