@@ -1,0 +1,218 @@
+---
+/**
+ * Página «Mapa de hoteles» (/hoteles-mapa/) — los hoteles de cada estancia sobre el mapa de su
+ * zona, con los precios leídos en Booking hoy (2 dic 2026) frente a los del 30 nov, para elegir
+ * y reservar en grupo desde un escritorio. Pensada para una pantalla de 1920 × 1080: no se
+ * adapta al móvil (para eso está /hoteles-v2/). Solo lectura y con `noindex`.
+ *
+ * Composición: enlaces de vuelta · título, entradilla y leyenda · barra fija de estancias · una
+ * sección por estancia con su cabecera (fechas y propuesta), el mapa (MapLibre, montado al
+ * acercarse a pantalla por scripts/hotel-map.ts) y al lado la lista de sus hoteles, que lleva
+ * al marcador. El contenido de cada ventana del mapa sale en el build (ZoneHotelPopup dentro de
+ * un <template>); al mapa solo viajan las coordenadas y la cifra de cada marcador (`data-zone`).
+ * Sobre el mapa, el botón «Mostrar itinerario» (apagado al cargar) añade el recorrido de cada
+ * día de la estancia, con un chip por día para enseñarlo u ocultarlo.
+ *
+ * Datos: features/hotels/zoneMaps.ts (v2 + coordenadas + precios de hoy). Estilos:
+ * styles/hotels.css (la base de las páginas de hoteles) y styles/hotel-map.css.
+ */
+import '@/styles/hotels.css'
+import '@/styles/hotel-map.css'
+import Base from '@/layouts/Base.astro'
+import ThemeToggle from '@/components/ThemeToggle.astro'
+import ZoneHotelPopup from '@/components/hotels/ZoneHotelPopup.astro'
+import { zoneStays } from '@/features/hotels/zoneMaps'
+import { pricesCheckedAt, pricesSession } from '@/data/hotelPricesToday'
+import { cityTone } from '@/features/landing/theme'
+import { euros, nights, score, shortDate, signedEuros, stayDates } from '@/features/hotels/format'
+
+const todayLabel = `Hoy · ${shortDate(pricesCheckedAt)}`
+const readToday = zoneStays.reduce((sum, zone) => sum + zone.readToday, 0)
+const totalHotels = zoneStays.reduce((sum, zone) => sum + zone.hotels.length, 0)
+
+const description =
+  'Mapa de los hoteles candidatos de cada estancia del viaje a Japón de mayo de 2027, con los precios de Booking del 2 de diciembre de 2026 y el enlace a cada ficha. Documento de trabajo.'
+
+const navItems = zoneStays.map(({ stay }) => ({ id: stay.id, label: stay.navLabel }))
+---
+
+<Base title="Mapa de hoteles (2 dic 2026) · Japón 2027" description={description} noindex>
+  <script is:inline>
+    document.documentElement.setAttribute('data-js', '')
+  </script>
+  <a class="skip-link" href={`#${navItems[0]?.id ?? ''}`}>Saltar a los mapas</a>
+  <div data-hotels data-hotel-map>
+    <header data-top>
+      <a data-back href="/">
+        <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M11 6l-6 6 6 6"></path>
+        </svg>
+        Itinerario
+      </a>
+      <a data-back href="/hoteles-v2/">Hoteles (listas del 30 nov)</a>
+    </header>
+    <main>
+      <div data-intro>
+        <p data-eyebrow>Japón 2027 · documento de trabajo · precios del {shortDate(pricesCheckedAt)} 2026</p>
+        <h1>Mapa de hoteles</h1>
+        <p data-lede>
+          Cada estancia con todos sus hoteles candidatos sobre el mapa de la zona y los puntos del itinerario que explican por qué importa la ubicación. Precio de hoy en Booking ({pricesSession}): <strong>2 habitaciones con camas separadas para toda la estancia</strong>, con cancelación gratuita cuando existe, y su diferencia con el 30 nov. Precios leídos hoy: {readToday} de {totalHotels} hoteles. Las propuestas son las de las <a data-hotel-link href="/hoteles-v2/">listas del 30 nov</a>.
+        </p>
+        <ul data-zone-legend role="list" aria-label="Leyenda del mapa">
+          <li><span data-zone-swatch="pick" aria-hidden="true"></span>Propuesta</li>
+          <li><span data-zone-swatch="top" aria-hidden="true"></span>En alguna lista de cinco</li>
+          <li><span data-zone-swatch="other" aria-hidden="true"></span>Resto de candidatos</li>
+          <li><span data-zone-swatch="anchor" aria-hidden="true"></span>Punto del itinerario</li>
+          <li><span data-zone-swatch="trend-up" aria-hidden="true">▲</span>Sube 150 € o más</li>
+          <li><span data-zone-swatch="trend-down" aria-hidden="true">▼</span>Baja 100 € o más</li>
+        </ul>
+      </div>
+
+      <nav data-stay-nav aria-label="Estancias">
+        <ul role="list">
+          {
+            navItems.map((item) => (
+              <li>
+                <a href={`#${item.id}`}>
+                  <span>{item.label}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      {
+        zoneStays.map(({ stay, hotels, pick, map }, i) => (
+          <section data-stay data-zone-stay id={stay.id} aria-labelledby={`${stay.id}-title`} style={`--c:${cityTone(stay.citySlug)}`}>
+            <header data-stay-head>
+              <p data-eyebrow>
+                Estancia {i + 1} de {zoneStays.length}
+              </p>
+              <h2 id={`${stay.id}-title`}>{stay.title}</h2>
+              <p data-stay-dates>
+                <span>
+                  {stayDates(stay.checkIn, stay.checkOut)} · {nights(stay.nights)} · {hotels.length} hoteles
+                </span>
+              </p>
+              <p data-zone-pick>
+                <span data-badge="pick">Propuesta</span>
+                <b>{stay.pick.name}</b>
+                <span>
+                  30 nov: {euros(stay.pick.price)} · {stay.pick.room}
+                </span>
+                {pick && pick.today.state === 'today' && (
+                  <span data-zone-pick-today>
+                    {todayLabel}: <b>{euros(pick.today.total)}</b>
+                    {pick.delta !== null && pick.delta !== 0 && ` (${signedEuros(pick.delta)})`}
+                  </span>
+                )}
+                {pick && pick.today.state === 'unavailable' && <span data-zone-pick-today data-warn>{todayLabel}: {pick.today.reason}</span>}
+              </p>
+              <p data-stay-anchors>{stay.whyLocation}</p>
+            </header>
+
+            <div data-zone-layout>
+              <div data-zone-map data-zone={JSON.stringify(map)} role="region" aria-label={`Mapa de hoteles de ${stay.title}`}>
+                {map.days.length > 0 && (
+                  <div data-zone-days role="group" aria-label={`Itinerario de ${stay.title}`}>
+                    <button type="button" data-zone-days-toggle aria-pressed="false">
+                      Mostrar itinerario
+                    </button>
+                    <div data-zone-days-chips hidden>
+                      <button type="button" data-zone-days-all>
+                        Todos
+                      </button>
+                      <button type="button" data-zone-days-none>
+                        Ninguno
+                      </button>
+                      {map.days.map((day) => (
+                        <button type="button" data-zone-day={day.key} aria-pressed="false" style={`--day-light:${day.colorLight};--day-dark:${day.colorDark}`}>
+                          <span data-zone-day-swatch aria-hidden="true" />
+                          {day.label}
+                          {day.offMap && <small>sale del mapa</small>}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+              <aside data-zone-side aria-label={`Hoteles de ${stay.title}`}>
+                <div data-zone-side-head>
+                  <p>Por precio de hoy</p>
+                  <button type="button" data-zone-fit>
+                    Ver toda la zona
+                  </button>
+                </div>
+                <ol data-zone-list role="list">
+                  {hotels.map((hotel) => (
+                    <li data-zone-row data-kind={hotel.kind}>
+                      <button type="button" data-zone-item={hotel.id}>
+                        <span data-zone-n data-kind={hotel.kind} data-state={hotel.today.state}>
+                          {hotel.n}
+                        </span>
+                        <span data-zone-name>{hotel.name}</span>
+                        <span data-zone-sub>
+                          {hotel.isPick && <span data-badge="pick">Propuesta</span>}
+                          {hotel.tops.map((top) => (
+                            <span data-badge="top" data-rank={top.key}>
+                              {top.label} #{top.position}
+                            </span>
+                          ))}
+                          {hotel.score !== null && <span data-zone-score>{score(hotel.score)}</span>}
+                        </span>
+                        <span data-zone-price data-state={hotel.today.state}>
+                          {hotel.today.state === 'today' && <b>{euros(hotel.today.total)}</b>}
+                          {hotel.today.state === 'unavailable' && <b>{hotel.today.minTotal === null ? 'Sin disp.' : 'Sin twin'}</b>}
+                          {hotel.today.state === 'pending' && <b>{euros(hotel.nov30)}</b>}
+                          {hotel.delta !== null && hotel.delta !== 0 && (
+                            <small data-delta={hotel.delta > 0 ? 'up' : 'down'} data-trend={hotel.trend ?? undefined}>
+                              {hotel.trend === 'up' ? '▲ ' : hotel.trend === 'down' ? '▼ ' : ''}
+                              {signedEuros(hotel.delta)}
+                            </small>
+                          )}
+                          {hotel.today.state === 'pending' && <small>30 nov</small>}
+                          {hotel.today.state === 'today' && !hotel.today.freeCancel && <small>no reemb.</small>}
+                        </span>
+                      </button>
+                      {hotel.url && (
+                        <a data-zone-ext href={hotel.url} target="_blank" rel="noopener" aria-label={`Ver ${hotel.name} en Booking (pestaña nueva)`} title="Ver en Booking">
+                          <span data-ext aria-hidden="true" />
+                        </a>
+                      )}
+                    </li>
+                  ))}
+                </ol>
+              </aside>
+            </div>
+            {hotels.map((hotel) => (
+              <template data-zone-pop={hotel.id}>
+                <ZoneHotelPopup hotel={hotel} todayLabel={todayLabel} />
+              </template>
+            ))}
+          </section>
+        ))
+      }
+
+      <footer data-note>
+        <p>
+          Precios leídos en Booking el {shortDate(pricesCheckedAt)} 2026 con la sesión iniciada ({pricesSession}); cambian a diario. La diferencia con el 30 nov compara la combinación de 2 habitaciones con camas separadas más barata de cada día, con cualquier tarifa. Antes de reservar hay que confirmar en la ficha la combinación de habitaciones, los impuestos locales y la política de cancelación. Los minutos a pie son estimaciones en línea recta × 1,3, no rutas reales.
+        </p>
+        <a data-back href="/hoteles-v2/">
+          <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M11 6l-6 6 6 6"></path>
+          </svg>
+          Volver a los hoteles del 30 nov
+        </a>
+      </footer>
+    </main>
+  </div>
+  <ThemeToggle />
+  <script>
+    // Comportamiento: tema claro/oscuro, estancia activa de la barra (de la página de hoteles)
+    // y los mapas de zona, que se montan al acercarse a pantalla.
+    import '@/scripts/theme'
+    import '@/scripts/hotels'
+    import '@/scripts/hotel-map'
+  </script>
+</Base>

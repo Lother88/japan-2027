@@ -1,0 +1,134 @@
+---
+/**
+ * ZoneHotelPopup — contenido de la ventana de un hotel en el mapa de su zona (/hoteles-mapa/).
+ *
+ * Se pinta en el build dentro de un <template data-zone-pop> y features/hotels/hotelMap.ts lo
+ * clona en el Popup de MapLibre al montar el mapa, así que hereda los estilos de la página
+ * (hotel-map.css y hotels.css). Orden de lectura: insignias (propuesta y listas), nombre con
+ * enlace a Booking, nota, precio de hoy frente al del 30 nov, el botón «Ver en Booking» (antes
+ * de los detalles, para que se vea sin desplazar la ventana), habitaciones y condiciones y
+ * minutos a pie.
+ */
+import type { ZoneHotel } from '@/features/hotels/zoneMaps'
+import { count, euros, score, signedEuros } from '@/features/hotels/format'
+
+interface Props {
+  hotel: ZoneHotel
+  /** 'Hoy, 2 dic' */
+  todayLabel: string
+}
+
+const { hotel, todayLabel } = Astro.props
+const { today } = hotel
+
+const laundryLabel = hotel.laundry === 'yes' ? 'Sí' : hotel.laundry === 'no' ? 'No' : 'No indicado'
+const facts = [
+  { term: today.combo ? 'Habitaciones' : 'Habitaciones (30 nov)', text: hotel.combo },
+  { term: 'Cancelación', text: hotel.freeCancel },
+  { term: 'Desayuno', text: hotel.breakfast },
+  { term: 'Lavandería', text: hotel.laundryText && hotel.laundry !== 'unknown' ? hotel.laundryText : laundryLabel },
+  { term: 'Impuestos', text: hotel.taxes },
+].filter((fact) => fact.text)
+---
+
+<div data-pop data-kind={hotel.kind}>
+  {
+    (hotel.isPick || hotel.tops.length > 0) && (
+      <ul data-badges role="list">
+        {hotel.isPick && <li data-badge="pick">Propuesta</li>}
+        {hotel.tops.map((top) => (
+          <li data-badge="top" data-rank={top.key}>
+            {top.label} #{top.position}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  <h3>
+    <span data-pop-n aria-hidden="true">{hotel.n}</span>
+    {
+      hotel.url ? (
+        <a data-hotel-link href={hotel.url} target="_blank" rel="noopener">
+          {hotel.name}
+          <span data-ext aria-hidden="true" />
+          <span class="sr-only"> (Booking, pestaña nueva)</span>
+        </a>
+      ) : (
+        hotel.name
+      )
+    }
+  </h3>
+  <p data-pop-meta>
+    {hotel.stars !== null && <span aria-label={`${hotel.stars} estrellas`}>{'★'.repeat(hotel.stars)}</span>}
+    {hotel.score !== null && <b>{score(hotel.score)}</b>}
+    {hotel.reviews !== null && <span>{count(hotel.reviews)} opiniones</span>}
+  </p>
+
+  <div data-pop-price data-state={today.state}>
+    <p data-pop-when>{todayLabel}</p>
+    {
+      today.state === 'today' && (
+        <p data-pop-total>
+          <b>{euros(today.total)}</b>
+          <span>{today.freeCancel ? 'con cancelación gratis' : 'sin cancelación gratis'}</span>
+          {hotel.delta !== null && (
+            <span data-delta={hotel.delta > 0 ? 'up' : hotel.delta < 0 ? 'down' : 'same'} data-trend={hotel.trend ?? undefined}>
+              {hotel.trend === 'up' ? '▲ ' : hotel.trend === 'down' ? '▼ ' : ''}
+              {hotel.delta === 0 ? 'igual que el 30 nov' : `${signedEuros(hotel.delta)} vs 30 nov`}
+            </span>
+          )}
+        </p>
+      )
+    }
+    {today.state === 'today' && today.nonRefundable !== null && <p data-pop-fine>{euros(today.nonRefundable)} no reembolsable</p>}
+    {today.state === 'unavailable' && <p data-pop-reason>{today.reason}</p>}
+    {today.state === 'unavailable' && today.minTotal !== null && <p data-pop-fine>Sin camas separadas: desde {euros(today.minTotal)}</p>}
+    {today.state === 'pending' && <p data-pop-reason>Precio de hoy pendiente de leer</p>}
+    <p data-pop-fine>
+      30 nov: {euros(hotel.nov30)}
+      {hotel.nov30 !== null && !hotel.nov30Twin && ' (no era 2 × twin)'}
+    </p>
+    {
+      today.deals.length > 0 && (
+        <ul data-badges role="list">
+          {today.deals.map((deal) => (
+            <li data-badge="deal">{deal}</li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+
+  {
+    hotel.url && (
+      <a data-button href={hotel.url} target="_blank" rel="noopener">
+        Ver en Booking
+        <span class="sr-only"> (pestaña nueva)</span>
+      </a>
+    )
+  }
+
+  <dl data-pop-facts>
+    {
+      facts.map((fact) => (
+        <div>
+          <dt>{fact.term}</dt>
+          <dd>{fact.text}</dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  {
+    hotel.walks.length > 0 && (
+      <ul data-walks role="list" aria-label="Minutos a pie">
+        {hotel.walks.map((walk) => (
+          <li>
+            {walk.label} <b>{walk.minutes} min</b>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+</div>
