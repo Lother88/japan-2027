@@ -54,6 +54,11 @@ export function isExactTime(time: string): boolean {
   return /^\d{1,2}:\d{2}$/.test(time)
 }
 
+/** Enlace para llamar: '+81 3 5830 5611' → 'tel:+81358305611'. */
+export function telUrl(phone: string): string {
+  return `tel:${phone.replace(/[^\d+]/g, '')}`
+}
+
 /** Búsqueda de Google Maps de un sitio. */
 export function mapsUrl(query: string): string {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`

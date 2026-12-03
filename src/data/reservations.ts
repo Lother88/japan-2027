@@ -1,5 +1,6 @@
 /**
- * Reservas que hay que hacer con antelación.
+ * Reservas que hay que hacer con antelación. Los hoteles (ryokan y lanzadera incluidos) ya
+ * están reservados: sus datos van en hotels.ts.
  *
  * Fuente: docs/propuestas-diseno/itinerario-data.js (`reservations`).
  * `dayId` = Day.id (día del mes) del día en que se usa la reserva.
@@ -8,12 +9,6 @@
 import type { Reservation } from './types'
 
 export const reservations: readonly Reservation[] = [
-  {
-    what: 'Ryokan Ōsenkaku + lanzadera de ida y vuelta',
-    how: 'Ryokan por Booking; lanzadera por teléfono o formulario web',
-    date: '2027-05-12',
-    dayId: 12,
-  },
   {
     what: 'Bus Nōhi Kanazawa → Takayama',
     how: 'Online, desde un mes antes (asiento asignado)',

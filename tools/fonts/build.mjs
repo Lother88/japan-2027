@@ -83,7 +83,7 @@ async function* walk(dir) {
 
 /**
  * Caracteres de los textos fuente: .astro, .ts y .json de src/ (sin el arte generado). Los
- * .json son datos que se pintan tal cual (src/data/hoteles/: nombres de hotel, notas).
+ * .json, si los hay, son datos que se pintan tal cual.
  */
 async function collectCodePoints() {
   const points = new Set(LATIN_FIXED)

@@ -117,17 +117,33 @@ export interface Day {
 
 // ── Hotels & reservations ───────────────────────────────────────────────────
 
-/** Hotel stay (zone / area chosen; the actual hotel is booked separately) */
+/**
+ * The booked property of a stay: practical data to use on the trip.
+ * PRIVACY: the site is public — never confirmation numbers, PINs, check-in numbers or the
+ * booker's name/email here (they live only in the Booking emails).
+ */
+export interface HotelBooking {
+  readonly name: string                  // 'APA Hotel Asakusa Shin Okachimachi Ekimae'
+  readonly address: string               // 'Motoasakusa 1-6-11, Taito-ku, Tokio'
+  readonly phone: string                 // '+81 3 5830 5611' (international format)
+  readonly checkInHours?: string         // 'de 15:00 a 00:00' (omitted when the booking does not say)
+  readonly checkOutHours?: string        // 'hasta las 10:00'
+  readonly meals?: string                // 'Desayuno incluido' | 'Sin comidas'
+  readonly shuttle?: readonly string[]   // hotel shuttle as confirmed by the hotel, one line per leg/tip
+}
+
+/** Hotel stay: area of the city + the booked property */
 export interface Hotel {
   readonly id: string                    // 'tokio1' | 'kanazawa' ...
   readonly citySlug: string              // → City.slug
-  readonly area: string                  // 'Ueno' | 'Shichijō (línea Keihan)'
+  readonly area: string                  // 'Asakusa' | 'Gojō (Shimogyō)'
   readonly checkIn: string               // ISO date
   readonly checkOut: string              // ISO date
   readonly nights: number
-  readonly maps: string                  // Google Maps search text
-  readonly laundry: boolean              // coin laundry required at the hotel
+  readonly maps: string                  // Google Maps search text (the hotel itself)
+  readonly laundry: boolean              // coin laundry at the hotel (confirmed)
   readonly reasons?: readonly string[]   // why this area (logistics only)
+  readonly booking: HotelBooking
 }
 
 /** Something that must be booked in advance */

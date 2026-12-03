@@ -1,0 +1,107 @@
+---
+/**
+ * StayCard — el hotel en el bloque del día (DaySection), con los datos de la reserva.
+ *
+ *  - Día de salida de un hotel: fila «Check-out» con el hotel que se deja y la hora límite.
+ *  - Hotel de esta noche: <details> «Check-in hoy» (abierto el día de llegada) o «Reserva del
+ *    hotel» (plegado el resto de noches) con dirección y enlace a Google Maps, teléfono, entrada,
+ *    salida, comidas y, si la hay, la lanzadera del hotel.
+ *
+ * PRIVACIDAD (web pública): nada de números de confirmación, PIN ni números de check-in.
+ */
+import type { Day, Hotel } from '@/data/types'
+import { hotelCheckInOn, hotelCheckOutOn, hotelForDay } from '@/data'
+import { dateParts } from '@/features/landing/theme'
+import { mapsUrl, telUrl } from '@/features/landing/dayView'
+import Icon from '@/components/Icon.astro'
+
+interface Props {
+  day: Day
+}
+
+const { day } = Astro.props
+const hotel = hotelForDay(day.id)
+const leaving = hotelCheckOutOn(day.id)
+const arriving = hotel !== undefined && hotelCheckInOn(day.id)?.id === hotel.id
+
+/** Hora sin dato en la reserva: está en el email de Booking. */
+const NO_TIME = 'hora en el email de Booking'
+
+/** 'lun 17 may · de 15:00 a 00:00' */
+function when(iso: string, hours: string | undefined): string {
+  const d = dateParts(iso)
+  return `${d.weekday} ${d.day} ${d.month} · ${hours ?? NO_TIME}`
+}
+
+function summaryLine(h: Hotel): string {
+  if (!arriving) return 'Dirección, Google Maps, teléfono, entrada y salida'
+  return h.booking.checkInHours ? `Entrada ${h.booking.checkInHours}` : `Entrada: ${NO_TIME}`
+}
+---
+
+{
+  leaving && (
+    <p data-stay-out>
+      <Icon name="arrow" size={18} />
+      <span>
+        <b>Check-out</b> {leaving.booking.name}
+        <small>{leaving.booking.checkOutHours ? `Salida ${leaving.booking.checkOutHours}` : `Salida: ${NO_TIME}`}</small>
+      </span>
+    </p>
+  )
+}
+
+{
+  hotel && (
+    <details data-spoiler data-stay open={arriving}>
+      <summary>
+        <span data-stay-k>
+          <Icon name="bed" size={20} />
+        </span>
+        <span data-stay-tx>
+          <b>{arriving ? 'Check-in hoy' : 'Reserva del hotel'}</b>
+          <small>{summaryLine(hotel)}</small>
+        </span>
+        <span data-spoiler-chev>
+          <Icon name="chev" size={22} />
+        </span>
+      </summary>
+      <div data-stay-body>
+        <dl data-stay-facts>
+          <dt>Dirección</dt>
+          <dd>{hotel.booking.address}</dd>
+          <dt>Mapa</dt>
+          <dd>
+            <a href={mapsUrl(hotel.maps)} target="_blank" rel="noopener">
+              Abrir en Google Maps
+            </a>
+          </dd>
+          <dt>Teléfono</dt>
+          <dd>
+            <a href={telUrl(hotel.booking.phone)}>{hotel.booking.phone}</a>
+          </dd>
+          <dt>Entrada</dt>
+          <dd>{when(hotel.checkIn, hotel.booking.checkInHours)}</dd>
+          <dt>Salida</dt>
+          <dd>{when(hotel.checkOut, hotel.booking.checkOutHours)}</dd>
+          {hotel.booking.meals && (
+            <>
+              <dt>Comidas</dt>
+              <dd>{hotel.booking.meals}</dd>
+            </>
+          )}
+          {hotel.booking.shuttle && (
+            <>
+              <dt>Lanzadera</dt>
+              <dd>
+                {hotel.booking.shuttle.map((line) => (
+                  <span data-stay-line>{line}</span>
+                ))}
+              </dd>
+            </>
+          )}
+        </dl>
+      </div>
+    </details>
+  )
+}

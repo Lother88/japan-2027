@@ -398,56 +398,56 @@ body {
 
 /* MapLibre — controles con los tokens del sitio (en oscuro dejan de ser blancos).
    maplibre-gl.css llega DESPUÉS (con el chunk lazy del mapa) y empata en especificidad, así
-   que todo va bajo [data-route-map] (o [data-zone-map], los mapas de /hoteles-mapa/). Los iconos de MapLibre son imágenes con relleno fijo
+   que todo va bajo [data-route-map]. Los iconos de MapLibre son imágenes con relleno fijo
    (#333): los de zoom pasan a máscara pintada con --ink; el «i» de la atribución, que es el
    propio <summary> enfocable (una máscara taparía su anillo de foco), lleva el icono con el
    relleno de --ink de cada tema (#1b2a4a / #f1ece1). */
-:is([data-route-map], [data-zone-map]) .maplibregl-ctrl-attrib { font-family: var(--font-sans); font-size: 9px; }
-:is([data-route-map], [data-zone-map]) .maplibregl-ctrl-group:not(:empty) {
+[data-route-map] .maplibregl-ctrl-attrib { font-family: var(--font-sans); font-size: 9px; }
+[data-route-map] .maplibregl-ctrl-group:not(:empty) {
   background: var(--surface);
   border-radius: 9px;
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 16%, transparent), 0 4px 14px -6px rgba(0,0,0,.35);
 }
-:is([data-route-map], [data-zone-map]) .maplibregl-ctrl-group button { border-radius: 6px; }
-:is([data-route-map], [data-zone-map]) .maplibregl-ctrl-group button + button { border-top-color: var(--border-2); }
+[data-route-map] .maplibregl-ctrl-group button { border-radius: 6px; }
+[data-route-map] .maplibregl-ctrl-group button + button { border-top-color: var(--border-2); }
 @media (hover: hover) {
-  :is([data-route-map], [data-zone-map]) .maplibregl-ctrl button:not(:disabled):hover { background-color: color-mix(in srgb, var(--ink) 8%, transparent); }
+  [data-route-map] .maplibregl-ctrl button:not(:disabled):hover { background-color: color-mix(in srgb, var(--ink) 8%, transparent); }
 }
-:is([data-route-map], [data-zone-map]) .maplibregl-ctrl button:not(:disabled):active { background-color: color-mix(in srgb, var(--ink) 12%, transparent); }
-:is([data-route-map], [data-zone-map]) .maplibregl-ctrl button.maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon,
-:is([data-route-map], [data-zone-map]) .maplibregl-ctrl button.maplibregl-ctrl-zoom-out .maplibregl-ctrl-icon {
+[data-route-map] .maplibregl-ctrl button:not(:disabled):active { background-color: color-mix(in srgb, var(--ink) 12%, transparent); }
+[data-route-map] .maplibregl-ctrl button.maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon,
+[data-route-map] .maplibregl-ctrl button.maplibregl-ctrl-zoom-out .maplibregl-ctrl-icon {
   background: var(--ink);
   -webkit-mask: var(--map-icon) center / 29px 29px no-repeat;
   mask: var(--map-icon) center / 29px 29px no-repeat;
 }
-:is([data-route-map], [data-zone-map]) .maplibregl-ctrl button.maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon { --map-icon: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29'%3E%3Cpath d='M14.5 8.5c-.75 0-1.5.75-1.5 1.5v3h-3c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h3v3c0 .75.75 1.5 1.5 1.5S16 19.75 16 19v-3h3c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13h-3v-3c0-.75-.75-1.5-1.5-1.5'/%3E%3C/svg%3E"); }
-:is([data-route-map], [data-zone-map]) .maplibregl-ctrl button.maplibregl-ctrl-zoom-out .maplibregl-ctrl-icon { --map-icon: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29'%3E%3Cpath d='M10 13c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h9c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13z'/%3E%3C/svg%3E"); }
+[data-route-map] .maplibregl-ctrl button.maplibregl-ctrl-zoom-in .maplibregl-ctrl-icon { --map-icon: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29'%3E%3Cpath d='M14.5 8.5c-.75 0-1.5.75-1.5 1.5v3h-3c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h3v3c0 .75.75 1.5 1.5 1.5S16 19.75 16 19v-3h3c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13h-3v-3c0-.75-.75-1.5-1.5-1.5'/%3E%3C/svg%3E"); }
+[data-route-map] .maplibregl-ctrl button.maplibregl-ctrl-zoom-out .maplibregl-ctrl-icon { --map-icon: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='29' height='29' viewBox='0 0 29 29'%3E%3Cpath d='M10 13c-.75 0-1.5.75-1.5 1.5S9.25 16 10 16h9c.75 0 1.5-.75 1.5-1.5S19.75 13 19 13z'/%3E%3C/svg%3E"); }
 /* Atribución (desplegada o compacta): píldora --surface con texto del tema */
-:is([data-route-map], [data-zone-map]) .maplibregl-ctrl.maplibregl-ctrl-attrib,
-:is([data-route-map], [data-zone-map]) .maplibregl-ctrl-attrib.maplibregl-compact {
+[data-route-map] .maplibregl-ctrl.maplibregl-ctrl-attrib,
+[data-route-map] .maplibregl-ctrl-attrib.maplibregl-compact {
   background-color: color-mix(in srgb, var(--surface) 92%, transparent);
   color: var(--body);
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent);
 }
-:is([data-route-map], [data-zone-map]) .maplibregl-ctrl-attrib a { color: var(--ink); }
-:is([data-route-map], [data-zone-map]) .maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button {
+[data-route-map] .maplibregl-ctrl-attrib a { color: var(--ink); }
+[data-route-map] .maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button {
   background-color: transparent;
   background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='%231b2a4a' fill-rule='evenodd' viewBox='0 0 20 20'%3E%3Cpath d='M4 10a6 6 0 1 0 12 0 6 6 0 1 0-12 0m5-3a1 1 0 1 0 2 0 1 1 0 1 0-2 0m0 3a1 1 0 1 1 2 0v3a1 1 0 1 1-2 0'/%3E%3C/svg%3E");
 }
-[data-theme="dark"] :is([data-route-map], [data-zone-map]) .maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button {
+[data-theme="dark"] [data-route-map] .maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-button {
   background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' fill='%23f1ece1' fill-rule='evenodd' viewBox='0 0 20 20'%3E%3Cpath d='M4 10a6 6 0 1 0 12 0 6 6 0 1 0-12 0m5-3a1 1 0 1 0 2 0 1 1 0 1 0-2 0m0 3a1 1 0 1 1 2 0v3a1 1 0 1 1-2 0'/%3E%3C/svg%3E");
 }
 /* Alto contraste del sistema: los iconos enmascarados se pintan con el color de texto de botón */
 @media (forced-colors: active) {
-  :is([data-route-map], [data-zone-map]) .maplibregl-ctrl button .maplibregl-ctrl-icon { forced-color-adjust: none; background: ButtonText; }
+  [data-route-map] .maplibregl-ctrl button .maplibregl-ctrl-icon { forced-color-adjust: none; background: ButtonText; }
 }
 /* Foco dentro del mapa: el contenedor recorta (overflow:hidden), así que el anillo va hacia
    dentro. MapLibre quita el outline de sus botones y pone un halo azul: se devuelve el anillo
    del sitio. */
-:is([data-route-map], [data-zone-map]) .maplibregl-canvas:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
-:is([data-route-map], [data-zone-map]) .maplibregl-ctrl button:focus-visible,
-:is([data-route-map], [data-zone-map]) .maplibregl-ctrl-attrib summary:focus-visible,
-:is([data-route-map], [data-zone-map]) .maplibregl-ctrl-attrib a:focus-visible {
+[data-route-map] .maplibregl-canvas:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
+[data-route-map] .maplibregl-ctrl button:focus-visible,
+[data-route-map] .maplibregl-ctrl-attrib summary:focus-visible,
+[data-route-map] .maplibregl-ctrl-attrib a:focus-visible {
   outline: 3px solid var(--focus-ring);
   outline-offset: -2px;
   box-shadow: none !important;
@@ -1050,10 +1050,10 @@ button[data-scrollcue] {
 /* Táctil: sin destello azul y sin el retardo del doble toque; presión con scale */
 [data-journey] :is(a, button, summary),
 [data-sheet-root] :is(a, button, summary) { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-:is([data-strip-chip], [data-step-open], [data-now-row], [data-day-hotel] a, [data-sheet-maps], [data-sheet-done], [data-sheet-close], [data-place] > summary, [data-place-retry]) {
+:is([data-strip-chip], [data-step-open], [data-now-row], [data-day-hotel] a, [data-sheet-maps], [data-sheet-done], [data-sheet-close], [data-place] > summary, [data-stay] > summary, [data-place-retry]) {
   transition: transform 160ms var(--ease-out);
 }
-:is([data-strip-chip], [data-step-open], [data-now-row], [data-day-hotel] a, [data-sheet-maps], [data-sheet-done], [data-sheet-close], [data-place] > summary, [data-place-retry]):active { transform: scale(.97); }
+:is([data-strip-chip], [data-step-open], [data-now-row], [data-day-hotel] a, [data-sheet-maps], [data-sheet-done], [data-sheet-close], [data-place] > summary, [data-stay] > summary, [data-place-retry]):active { transform: scale(.97); }
 
 /* ── Tira de fechas (solo móvil) ───────────── */
 [data-strip] { display: none; }
@@ -1167,7 +1167,7 @@ button[data-scrollcue] {
 [data-day-hotel] > svg { flex: none; color: var(--c-ink); }
 [data-day-hotel] p { flex: 1; min-width: 0; margin: 0; font-size: 15px; line-height: 1.35; color: var(--ink); }
 [data-day-hotel] p > span:first-child { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-[data-hotel-laundry] { color: var(--muted); }
+[data-hotel-area] { display: block; margin-top: 1px; font-size: 13px; color: var(--muted); }
 [data-day-hotel] a { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
 
 /* Etiqueta de bloque (El plan, Notas del día, secciones de la hoja) */
@@ -1290,6 +1290,52 @@ button[data-scrollcue] {
 [data-timeline] { margin: 0; padding: 0; list-style: none; }
 [data-step] { position: relative; display: grid; grid-template-columns: 50px 30px minmax(0, 1fr); column-gap: 8px; padding-bottom: 10px; }
 [data-step-time] { padding-top: 15px; text-align: right; font: 700 16px/1.2 var(--font-serif); color: var(--ink); font-variant-numeric: tabular-nums; }
+/* ── Hotel del día (StayCard): check-out y reserva ── */
+[data-stay-out] {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--border);
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+[data-stay-out] > svg { flex: none; margin-top: 2px; color: var(--c-ink); }
+[data-stay-out] b { display: block; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--c-ink); }
+[data-stay-out] small { display: block; margin-top: 2px; font-size: 14px; color: var(--muted); }
+[data-stay] {
+  margin: 0 0 18px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--c) 7%, var(--surface));
+  box-shadow: inset 0 0 0 1px var(--c-line);
+  overflow: hidden;
+}
+[data-stay] > summary { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 12px 14px; border-radius: 16px; cursor: pointer; user-select: none; }
+[data-stay] > summary:focus-visible { outline-offset: -4px; }
+[data-stay-k] {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--c-line);
+  color: var(--c-ink);
+}
+[data-stay-tx] { flex: 1; min-width: 0; }
+[data-stay-tx] b { display: block; font-size: 16px; color: var(--ink); }
+[data-stay-tx] small { display: block; font-size: 13px; color: var(--muted); }
+[data-stay] [data-spoiler-chev] { display: flex; color: var(--muted); }
+[data-stay-body] { padding: 0 16px 18px; }
+[data-stay-facts] a { color: var(--ink); text-decoration-color: var(--c-line); text-underline-offset: 3px; }
+[data-stay-line] { display: block; }
+[data-stay-line] + [data-stay-line] { margin-top: 6px; }
+
 [data-step-time][data-fuzzy] { padding-top: 17px; font: 600 13px/1.3 var(--font-serif); color: var(--muted); }
 [data-step-rail] { position: relative; display: flex; justify-content: center; }
 [data-step-rail]::before { content: ''; position: absolute; left: 50%; top: 0; bottom: -10px; width: 2px; margin-left: -1px; background: color-mix(in srgb, var(--ink) 20%, transparent); }
@@ -1430,9 +1476,9 @@ html[data-sheet-open] { overflow: hidden; scrollbar-gutter: stable; }
 [data-zone-name] { margin: 0; font: 700 21px/1.25 var(--font-serif); color: var(--ink); }
 [data-zone-tags] { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
 [data-zone-tags] li { padding: 2px 9px; border-radius: 999px; background: var(--c-soft); font-size: 13px; color: var(--c-ink); }
-:is([data-zone-facts], [data-tr-facts]) { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 14px; margin: 14px 0 0; }
-:is([data-zone-facts], [data-tr-facts]) dt { padding-top: 2px; font-size: 13px; font-weight: 700; color: var(--muted); }
-:is([data-zone-facts], [data-tr-facts]) dd { margin: 0; font-size: 16px; line-height: 1.45; color: var(--ink); }
+:is([data-zone-facts], [data-tr-facts], [data-stay-facts]) { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 14px; margin: 14px 0 0; }
+:is([data-zone-facts], [data-tr-facts], [data-stay-facts]) dt { padding-top: 2px; font-size: 13px; font-weight: 700; color: var(--muted); }
+:is([data-zone-facts], [data-tr-facts], [data-stay-facts]) dd { margin: 0; font-size: 16px; line-height: 1.45; color: var(--ink); }
 :is([data-zone-notes], [data-tr-notes]) { margin: 12px 0 0; padding: 0; list-style: none; }
 [data-place] {
   margin-top: 18px;
@@ -1482,7 +1528,7 @@ html[data-sheet-open] { overflow: hidden; scrollbar-gutter: stable; }
   [data-sheet-maps]:hover { background: var(--primary-press); }
   :is([data-sheet-done], [data-place-retry]):hover { background: color-mix(in srgb, var(--ink) 10%, transparent); }
   button[data-now-row]:hover { background-color: color-mix(in srgb, var(--on-c) 10%, transparent); }
-  [data-place] > summary:hover [data-place-tx] b { text-decoration: underline; text-underline-offset: 3px; }
+  :is([data-place] > summary:hover [data-place-tx], [data-stay] > summary:hover [data-stay-tx]) b { text-decoration: underline; text-underline-offset: 3px; }
 }
 
 /* Móvil (≤ 860 px): tira de fechas sticky, ilustración encima del título, márgenes de 16 px */
@@ -1516,14 +1562,15 @@ html[data-sheet-open] { overflow: hidden; scrollbar-gutter: stable; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :is([data-strip-chip], [data-step-open], [data-now-row], [data-day-hotel] a, [data-sheet-maps], [data-sheet-done], [data-sheet-close], [data-place] > summary, [data-place-retry], [data-box]) { transition: none; }
+  :is([data-strip-chip], [data-step-open], [data-now-row], [data-day-hotel] a, [data-sheet-maps], [data-sheet-done], [data-sheet-close], [data-place] > summary, [data-stay] > summary, [data-place-retry], [data-box]) { transition: none; }
   /* La hoja funde en lugar de deslizar */
   [data-sheet] { transform: none; opacity: 0; transition: opacity 180ms linear; }
   [data-sheet-root][data-open] [data-sheet] { opacity: 1; }
 }
 
 /* ─────────────────────────────────────────────
-   Spoiler "El lugar" — <details> con animación de despliegue (ZoneCard, en la hoja de cada paso)
+   Spoiler "El lugar" — <details> con animación de despliegue (ZoneCard, en la hoja de cada paso;
+   también la reserva del hotel de StayCard)
 ───────────────────────────────────────────── */
 details[data-spoiler] > summary { list-style: none; }
 details[data-spoiler] > summary::-webkit-details-marker { display: none; }

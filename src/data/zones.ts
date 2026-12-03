@@ -274,9 +274,7 @@ export const zones: readonly Zone[] = [
       logistics: [
         'Entre semana hay menos bañistas de día y la noche es más barata que en sábado',
         'Baño mixto con prenda de baño (yuami-gi) del propio ryokan; no se admiten las traídas de fuera',
-        'Preguntar directamente por la política de tatuajes',
         'Efectivo recomendado (zona rural)',
-        'Cena incluida normalmente',
       ],
     },
   },

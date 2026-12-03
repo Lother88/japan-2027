@@ -18,6 +18,7 @@ export type {
   DayRule,
   Excursion,
   Hotel,
+  HotelBooking,
   LngLat,
   Reservation,
   Step,
@@ -83,6 +84,18 @@ export function getHotel(id: string): Hotel | undefined {
 export function hotelForDay(dayId: number): Hotel | undefined {
   const hotelId = getDay(dayId)?.hotelId
   return hotelId ? getHotel(hotelId) : undefined
+}
+
+/** Stay whose check-in falls on a given day (arrival at a new hotel). */
+export function hotelCheckInOn(dayId: number): Hotel | undefined {
+  const date = getDay(dayId)?.date
+  return date ? hotels.find(h => h.checkIn === date) : undefined
+}
+
+/** Stay whose check-out falls on a given day (the hotel you leave that morning). */
+export function hotelCheckOutOn(dayId: number): Hotel | undefined {
+  const date = getDay(dayId)?.date
+  return date ? hotels.find(h => h.checkOut === date) : undefined
 }
 
 /** Reservations used on a given day. Returns [] if none. */
