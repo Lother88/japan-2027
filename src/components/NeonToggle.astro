@@ -1,0 +1,55 @@
+---
+/**
+ * NeonToggle — botón flotante (abajo-izquierda, a la derecha del ThemeToggle) para el modo neón.
+ *
+ * El modo neón es una variante del tema oscuro con toques cyberpunk (index.css, «Modo neón»):
+ * <html> conserva data-theme="dark" y suma data-skin="neon". Encenderlo fuerza el oscuro;
+ * apagarlo deja el oscuro normal (scripts/theme.ts, que también dispara la transición con el
+ * propio botón como origen).
+ *
+ * Dentro lleva un letrero vertical de tubo de neón con la «ne» en katakana (de «neon»): tubos
+ * apagados sin el modo y encendidos (con brillo) en neón. Como el tōrō del ThemeToggle, el
+ * aspecto lo pone el
+ * CSS según el atributo de <html>, sin intercambiar iconos. Nombre accesible fijo («Modo neón»)
+ * y el estado en aria-pressed (el HTML sale apagado; theme.ts lo sincroniza al cargar).
+ * En móvil, sobre el itinerario, se aparta al bajar leyendo como los otros botones flotantes.
+ */
+import { css } from '@/lib/style'
+
+const label = 'Modo neón'
+---
+
+<button
+  type="button"
+  data-ntoggle
+  aria-label={label}
+  aria-pressed="false"
+  title={label}
+  style={css({
+    position: 'fixed',
+    bottom: '26px',
+    left: '88px',
+    zIndex: 85,
+    width: '50px',
+    height: '50px',
+    borderRadius: '50%',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    background: 'var(--surface)',
+    color: 'var(--ink)',
+    border: '1px solid var(--border)',
+    boxShadow: '0 8px 22px -10px rgba(0,0,0,.4)',
+    cursor: 'pointer',
+  })}
+>
+  <svg data-neon-sign viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false">
+    <rect data-neon-frame x="6.5" y="3.5" width="19" height="25" rx="4" />
+    <g data-neon-glyph>
+      <path d="M15 7.5l2 2" />
+      <path d="M10.5 12.5H21l-10 9" />
+      <path d="M16 16.5V25" />
+      <path d="M18.2 18.4l3.3 2.8" />
+    </g>
+  </svg>
+</button>
