@@ -52,7 +52,9 @@ const ogImage = new URL('/og.png', Astro.site)
     {/*
       Script en línea y síncrono antes del primer pintado. Anti-FOUC del tema: lee el tema
       guardado (localStorage «jp-theme») o, si no hay, prefers-color-scheme, y fija
-      data-theme en <html> para que las variables de index.css resuelvan ya a esa paleta.
+      data-theme en <html> para que las variables de index.css resuelvan ya a esa paleta. Si
+      además está guardado el modo neón (localStorage «jp-skin», lib/themeMode.ts) y el tema
+      es oscuro, fija data-skin="neon" (la variante neón del oscuro).
       Además deja el scroll instantáneo mientras carga la página.
     */}
     <script is:inline>
@@ -63,6 +65,9 @@ const ogImage = new URL('/og.png', Astro.site)
             theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
           }
           document.documentElement.setAttribute('data-theme', theme)
+          if (theme === 'dark' && localStorage.getItem('jp-skin') === 'neon') {
+            document.documentElement.setAttribute('data-skin', 'neon')
+          }
         } catch (e) {
           // Sin acceso a localStorage: en el peor caso, un destello breve en la primera carga
         }

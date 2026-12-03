@@ -4,8 +4,9 @@
  *
  * Composición: skip-link («Saltar al itinerario») · un único <main> con el hero, la banda
  * «La ruta» con el mapa y el journey (rail / tira de fechas + secciones por día) · footer fuera
- * de <main> · botón para volver arriba · interruptor flotante de tema claro/oscuro · la hoja de
- * cada paso del plan (hija directa de <body>: al abrirla, el resto se vuelve inert).
+ * de <main> · botón para volver arriba · interruptores flotantes de tema claro/oscuro y de
+ * modo neón · la hoja de cada paso del plan (hija directa de <body>: al abrirla, el resto se
+ * vuelve inert).
  */
 import Base from '@/layouts/Base.astro'
 import Hero from '@/components/Hero.astro'
@@ -14,6 +15,7 @@ import Journey from '@/components/Journey.astro'
 import SiteFooter from '@/components/SiteFooter.astro'
 import ToTop from '@/components/ToTop.astro'
 import ThemeToggle from '@/components/ThemeToggle.astro'
+import NeonToggle from '@/components/NeonToggle.astro'
 import StepSheet from '@/components/StepSheet.astro'
 import { tripSummary } from '@/data/trip'
 
@@ -32,12 +34,13 @@ const description = `Itinerario de ${trip.days} días por Japón en tren (${trip
   <SiteFooter />
   <ToTop />
   <ThemeToggle />
+  <NeonToggle />
   <StepSheet />
   <script>
-    // Comportamiento (Astro lo empaqueta en un único módulo): tema, día activo del rail y de la
-    // tira de fechas, plan de hoy («Ahora / Después», pasos hechos), hoja de cada paso, «El
-    // lugar» bajo demanda, aparición de bloques, botones de navegación, cuenta atrás, arte
-    // diferido y, al llegar a su caja, el mapa (MapLibre en su propio chunk).
+    // Comportamiento (Astro lo empaqueta en un único módulo): tema y modo neón, día activo del
+    // rail y de la tira de fechas, plan de hoy («Ahora / Después», pasos hechos), hoja de cada
+    // paso, «El lugar» bajo demanda, aparición de bloques, botones de navegación, cuenta atrás,
+    // arte diferido y, al llegar a su caja, el mapa (MapLibre en su propio chunk).
     import '@/scripts/theme'
     import '@/scripts/journey'
     import '@/scripts/day-plan'
