@@ -3,9 +3,10 @@
  * StayCard — el hotel en el bloque del día (DaySection), con los datos de la reserva.
  *
  *  - Día de salida de un hotel: fila «Check-out» con el hotel que se deja y la hora límite.
- *  - Hotel de esta noche: <details> «Check-in hoy» (abierto el día de llegada) o «Reserva del
- *    hotel» (plegado el resto de noches) con dirección y enlace a Google Maps, teléfono, entrada,
- *    salida, comidas y, si la hay, la lanzadera del hotel.
+ *  - Día de llegada a un hotel: <details> «Check-in hoy», plegado, con dirección y enlace a
+ *    Google Maps, teléfono, entrada, salida, comidas y, si la hay, la lanzadera del hotel.
+ *    El resto de noches en el mismo hotel no lleva tarjeta: basta la línea «Esta noche» de
+ *    la cabecera del día.
  *
  * PRIVACIDAD (web pública): nada de números de confirmación, PIN ni números de check-in.
  */
@@ -20,9 +21,10 @@ interface Props {
 }
 
 const { day } = Astro.props
-const hotel = hotelForDay(day.id)
+const tonight = hotelForDay(day.id)
 const leaving = hotelCheckOutOn(day.id)
-const arriving = hotel !== undefined && hotelCheckInOn(day.id)?.id === hotel.id
+/** Solo el día de check-in: las demás noches en el mismo hotel no repiten la reserva. */
+const hotel = tonight !== undefined && hotelCheckInOn(day.id)?.id === tonight.id ? tonight : undefined
 
 /** Hora sin dato en la reserva: está en el email de Booking. */
 const NO_TIME = 'hora en el email de Booking'
@@ -34,7 +36,6 @@ function when(iso: string, hours: string | undefined): string {
 }
 
 function summaryLine(h: Hotel): string {
-  if (!arriving) return 'Dirección, Google Maps, teléfono, entrada y salida'
   return h.booking.checkInHours ? `Entrada ${h.booking.checkInHours}` : `Entrada: ${NO_TIME}`
 }
 ---
@@ -53,13 +54,13 @@ function summaryLine(h: Hotel): string {
 
 {
   hotel && (
-    <details data-spoiler data-stay open={arriving}>
+    <details data-spoiler data-stay>
       <summary>
         <span data-stay-k>
           <Icon name="bed" size={20} />
         </span>
         <span data-stay-tx>
-          <b>{arriving ? 'Check-in hoy' : 'Reserva del hotel'}</b>
+          <b>Check-in hoy</b>
           <small>{summaryLine(hotel)}</small>
         </span>
         <span data-spoiler-chev>
