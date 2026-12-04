@@ -19,6 +19,8 @@ export type {
   Excursion,
   Hotel,
   HotelBooking,
+  LegMode,
+  LegOverride,
   LngLat,
   Reservation,
   Step,

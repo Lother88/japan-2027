@@ -1,0 +1,136 @@
+---
+/**
+ * Página «Mapa del día» (/mapa) — las paradas de un día del plan sobre el mapa, en orden, con
+ * el recorrido de cada tramo: a pie, en taxi y en bus o lanzadera por calle (línea continua),
+ * en tren o metro en línea recta (discontinua). Pensada para el móvil durante el viaje; en escritorio, el mapa a la
+ * izquierda y la lista al lado.
+ *
+ * Composición: cabecera (vuelta al itinerario) · chips de los días con mapa · el mapa
+ * ([data-day-map], MapLibre montado por scripts/day-map.ts) con su leyenda · la lista de
+ * paradas del día (una por día, solo la del día elegido visible), encabezada por cuánto se anda
+ * ese día (pasos, km a pie y nivel; features/map/dayEffort.ts): número, hora y etiqueta, y
+ * entre parada y parada el tramo con su enlace a Google Maps según el modo (a pie, en coche o en
+ * transporte público; ninguno si las dos paradas son el mismo sitio).
+ * El día va en la URL (`/mapa?dia=10`) para compartirlo.
+ *
+ * Datos: features/map/dayMapData.ts (al compilar; rutas de data/map-routes.json, sin red).
+ * Anti-spoiler (NOSPOIL-04): de cada paso, solo la hora y la etiqueta. Estilos:
+ * styles/day-map.css (solo esta página).
+ */
+import '@/styles/day-map.css'
+import Base from '@/layouts/Base.astro'
+import { dayMapDays } from '@/features/map/dayMapData'
+import { EFFORT_LEVEL_LABELS, effortBreakdown, effortSummary } from '@/features/map/dayEffort'
+import { LEG_LINK_HOW, LEG_LINK_TEXTS, LEG_MODE_LABELS, legSummary } from '@/features/map/dayLegs'
+
+const days = dayMapDays()
+const first = days[0]
+
+const description =
+  'Mapa de cada día del viaje a Japón (mayo de 2027): las paradas del plan en orden, el recorrido a pie, en taxi, en bus o en tren y enlaces a Google Maps para cada tramo.'
+
+// JSON de los días para el mapa: `<` escapado para que ningún texto pueda cerrar el <script>
+const json = JSON.stringify(days).replace(/</g, '\\u003c')
+---
+
+<Base title="Mapa del día · Japón 2027" description={description}>
+  <a class="skip-link" href="#mapa-paradas">Saltar a la lista de paradas</a>
+  <div data-mapa>
+    <header data-mapa-top>
+      <a data-mapa-back href="/">
+        <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 12H5M11 6l-6 6 6 6"></path>
+        </svg>
+        Itinerario
+      </a>
+      <h1>Mapa del día</h1>
+    </header>
+
+    <nav data-mapa-days aria-label="Días con mapa">
+      <ul role="list">
+        {
+          days.map((d) => (
+            <li>
+              <a href={`?dia=${d.id}`} data-day-chip={d.id} aria-current={d.id === first?.id ? 'true' : undefined}>
+                <span data-chip-date>
+                  {d.weekday} {d.dayOfMonth}
+                </span>
+                <span data-chip-title>{d.title}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <main data-mapa-body>
+      <div data-day-map role="region" aria-label="Mapa del día">
+        <ul data-map-legend role="list" aria-label="Leyenda del mapa">
+          <li><span data-legend-swatch="walk" aria-hidden="true"></span>{LEG_MODE_LABELS.walk}</li>
+          <li><span data-legend-swatch="taxi" aria-hidden="true"></span>{LEG_MODE_LABELS.taxi}</li>
+          <li><span data-legend-swatch="bus" aria-hidden="true"></span>{LEG_MODE_LABELS.bus}</li>
+          <li><span data-legend-swatch="transit" aria-hidden="true"></span>{LEG_MODE_LABELS.transit}</li>
+        </ul>
+      </div>
+
+      <section data-mapa-side id="mapa-paradas" aria-label="Paradas del día" tabindex="-1">
+        {
+          days.map((d) => (
+            <Fragment>
+              <div data-day-effort={d.id} data-level={d.effort.level} hidden={d.id !== first?.id}>
+                <p data-effort-main>
+                  <span data-effort-figures>{effortSummary(d.effort)}</span>
+                  <span data-effort-level>
+                    <span class="sr-only">Nivel: </span>
+                    {EFFORT_LEVEL_LABELS[d.effort.level]}
+                  </span>
+                </p>
+                <p data-effort-detail>{effortBreakdown(d.effort)}</p>
+              </div>
+              <ol data-day-stops={d.id} hidden={d.id !== first?.id} role="list" aria-label={`Paradas del ${d.weekday} ${d.dayOfMonth}`}>
+                {d.stops.map((s) => {
+                  const leg = d.legs.find((l) => l.to === s.n)
+                  return (
+                    <li>
+                      {leg && (
+                        <p data-leg-row data-mode={leg.mode} data-same={leg.samePlace ? '' : undefined}>
+                          <span data-leg-text>{legSummary(leg)}</span>
+                          {!leg.samePlace && (
+                            <a
+                              href={leg.url}
+                              target="_blank"
+                              rel="noopener"
+                              aria-label={`Cómo llegar ${LEG_LINK_HOW[leg.mode]} de la parada ${leg.from} a la ${leg.to} (Google Maps, pestaña nueva)`}
+                            >
+                              {LEG_LINK_TEXTS[leg.mode]}
+                            </a>
+                          )}
+                        </p>
+                      )}
+                      <button type="button" data-stop-btn={s.n} data-optional={s.optional ? '' : undefined}>
+                        <span data-stop-n>
+                          <span class="sr-only">Parada </span>
+                          {s.n}
+                        </span>
+                        <span data-stop-time>{s.time}</span>
+                        <span data-stop-label>
+                          {s.label}
+                          {s.optional && <span data-stop-opt> · opcional</span>}
+                        </span>
+                      </button>
+                    </li>
+                  )
+                })}
+              </ol>
+            </Fragment>
+          ))
+        }
+      </section>
+    </main>
+  </div>
+  <script type="application/json" id="mapa-data" set:html={json} />
+  <script>
+    // Día elegido (URL), lista de paradas y el mapa del día (MapLibre en su propio chunk).
+    import '@/scripts/day-map'
+  </script>
+</Base>

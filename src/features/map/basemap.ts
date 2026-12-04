@@ -1,6 +1,7 @@
 /**
- * Mapa base del mapa de la ruta (routeMap.ts): estilos vectoriales de OpenFreeMap (sin API key) adaptados a
- * la paleta del sitio, con la ruta y las excursiones como capas propias del estilo.
+ * Mapa base del mapa de la ruta (routeMap.ts) y del mapa del día (dayMap.ts, página /mapa):
+ * estilos vectoriales de OpenFreeMap (sin API key) adaptados a la paleta del sitio, con la ruta
+ * y las excursiones como capas propias del estilo (solo en el de la ruta).
  *
  * Al ir la ruta DENTRO del estilo, cambiar de tema es un único `map.setStyle(estilo)`
  * sobre la misma instancia: MapLibre calcula el diff (mismas fuentes, otros colores) y
@@ -61,9 +62,6 @@ const BASEMAP_PALETTE: Readonly<Record<ThemeMode, Readonly<Record<string, string
  */
 const HIDDEN_LABEL = /^(label|place)_(city|city_capital|city_large|town|village|other|suburb|country_[a-z0-9_]+)$/
 
-const routeFeature = buildRouteLineString()
-const excursionFeatures = buildExcursionLines()
-
 function recolor(layer: LayerSpecification, palette: Readonly<Record<string, string>>): LayerSpecification {
   const color = palette[layer.id]
   if (!color) return layer
@@ -83,6 +81,10 @@ function hideCityLabels(layer: LayerSpecification): LayerSpecification {
  */
 export function buildMapStyle(base: StyleSpecification, mode: ThemeMode): StyleSpecification {
   const palette = BASEMAP_PALETTE[mode]
+  // Se calculan aquí (son baratas) y no al cargar el módulo: así el mapa del día, que solo usa
+  // `buildStreetStyle`, no arrastra los datos del itinerario a su chunk.
+  const routeFeature = buildRouteLineString()
+  const excursionFeatures = buildExcursionLines()
   const excursionSources = Object.fromEntries(
     excursionFeatures.map((feat, i) => [`exc${i}`, { type: 'geojson' as const, data: feat }]),
   )
@@ -112,6 +114,16 @@ export function buildMapStyle(base: StyleSpecification, mode: ThemeMode): StyleS
       },
     ],
   }
+}
+
+/**
+ * Estilo del mapa del día de /mapa (features/map/dayMap.ts): el mapa base recoloreado, sin la
+ * ruta y sin ocultar rótulos (a escala de barrio, los nombres de calles y estaciones orientan).
+ * Pura, como `buildMapStyle`.
+ */
+export function buildStreetStyle(base: StyleSpecification, mode: ThemeMode): StyleSpecification {
+  const palette = BASEMAP_PALETTE[mode]
+  return { ...base, layers: base.layers.map((l) => recolor(l, palette)) }
 }
 
 const cache = new Map<ThemeMode, Promise<StyleSpecification>>()
