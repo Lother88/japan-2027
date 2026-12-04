@@ -1,0 +1,235 @@
+/* ─────────────────────────────────────────────
+   Página /mapa — mapa del día (la importan src/pages/mapa.astro y la home
+   src/pages/index.astro, que reutiliza leyenda, insignias de nivel, markers y ventanas).
+
+   Mobile-first y a pantalla completa, sin scroll de página: cabecera, chips de días, el mapa
+   (todo el alto que queda) y la lista de paradas abajo con su propio scroll. Desde 900 px, la
+   lista pasa a la derecha del mapa. Colores con los tokens del tema (claro, oscuro y neón);
+   los de los tramos, en --leg-* (los mismos valores que LEG_COLORS de features/map/dayMap.ts).
+   Los controles de MapLibre comparten los estilos de index.css ([data-day-map]).
+───────────────────────────────────────────── */
+:root { --leg-walk:#1b2a4a; --leg-taxi:#b48a35; --leg-bus:#6d4b9e; --leg-transit:#3f6f5f; }
+[data-theme="dark"] { --leg-walk:#ff8a5c; --leg-taxi:#e2a743; --leg-bus:#b59cf2; --leg-transit:#76b89a; }
+
+[data-mapa] {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  /* minmax(0, …): la fila de chips (sin saltos de línea) no ensancha la página */
+  grid-template-columns: minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  background: var(--paper);
+}
+
+/* Cabecera: vuelta al itinerario + título */
+[data-mapa-top] {
+  display: flex; align-items: center; gap: 10px;
+  padding: max(6px, env(safe-area-inset-top)) 14px 0;
+}
+[data-mapa-top] h1 {
+  margin: 0; font-family: var(--font-serif); font-weight: 800; font-size: 20px; line-height: 1.1;
+  color: var(--ink);
+}
+[data-mapa-back] {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px 0 2px;
+  color: var(--ink); font-size: 14px; font-weight: 700; text-decoration: none;
+  border-right: 1px solid var(--border);
+}
+@media (hover: hover) { [data-mapa-back]:hover { text-decoration: underline; text-underline-offset: 4px; } }
+
+/* Chips de días: fila con scroll horizontal */
+[data-mapa-days] ul {
+  display: flex; gap: 8px; margin: 0; padding: 6px 14px 10px; list-style: none;
+  overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+}
+[data-mapa-days] ul::-webkit-scrollbar { display: none; }
+[data-day-chip] {
+  display: flex; flex-direction: column; justify-content: center; gap: 1px;
+  min-height: 44px; padding: 6px 12px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--surface);
+  text-decoration: none; white-space: nowrap; scroll-snap-align: start;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+[data-chip-date] {
+  font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); font-variant-numeric: tabular-nums;
+}
+[data-chip-title] { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+[data-day-chip][aria-current] { background: var(--primary-fill); border-color: var(--primary-fill); }
+[data-day-chip][aria-current] :is([data-chip-date], [data-chip-title]) { color: #fff; }
+@media (hover: hover) {
+  [data-day-chip]:not([aria-current]):hover { border-color: color-mix(in srgb, var(--ink) 30%, transparent); }
+}
+
+/* Cuerpo: mapa + lista */
+[data-mapa-body] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+}
+[data-day-map] {
+  position: relative; min-height: 0; overflow: hidden;
+  background: var(--surface-sun);
+  border-block: 1px solid var(--border);
+}
+
+/* Leyenda, arriba a la izquierda del mapa (los botones de zoom van a la derecha) */
+[data-map-legend] {
+  position: absolute; top: 10px; left: 10px; z-index: 2;
+  display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding: 6px 10px; list-style: none;
+  max-width: calc(100% - 70px);
+  font-size: 12px; font-weight: 700; color: var(--ink);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border-radius: 9px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent), 0 4px 14px -8px rgba(0,0,0,.35);
+}
+[data-map-legend] li { display: inline-flex; align-items: center; gap: 6px; }
+[data-legend-swatch] { width: 22px; height: 0; border-top: 4px solid var(--leg-walk); border-radius: 2px; }
+[data-legend-swatch="taxi"] { border-top-color: var(--leg-taxi); }
+/* Bus o lanzadera: trazo con raya central del color del papel (como en el mapa) */
+[data-legend-swatch="bus"] { height: 2px; border-top: 2px solid var(--leg-bus); border-bottom: 2px solid var(--leg-bus); background: var(--surface); }
+[data-legend-swatch="transit"] { border-top: 3px dashed var(--leg-transit); border-radius: 0; }
+
+/* Lista de paradas: abajo en el móvil, con su propio scroll */
+[data-mapa-side] {
+  /* relative: los .sr-only (absolute) de la lista quedan dentro y no alargan la página */
+  position: relative;
+  max-height: 40dvh; overflow-y: auto; overscroll-behavior: contain;
+  /* Abajo, sitio para la barra flotante del pie de la pantalla: las últimas filas suben por encima */
+  padding: 6px 10px calc(72px + env(safe-area-inset-bottom));
+  background: var(--surface);
+}
+[data-mapa-side]:focus { outline: none; }
+[data-day-stops] { margin: 0; padding: 0; list-style: none; }
+[data-day-stops][hidden] { display: none; }
+
+/* Cuánto se anda el día: encabeza su lista (pasos, km y nivel; debajo, el desglose). El nivel
+   va escrito en la insignia (el color solo acompaña): verde, ámbar, coral y coral relleno.
+   Los colores por nivel valen también para el chip de la cabecera del día en la home ([data-effort-chip]). */
+[data-day-effort] {
+  margin: 0 0 6px; padding: 6px 8px 10px;
+  border-bottom: 1px solid var(--border);
+}
+[data-day-effort][hidden] { display: none; }
+[data-effort-main] { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; }
+[data-effort-figures] {
+  font-size: 15px; font-weight: 700; line-height: 1.3; color: var(--ink); font-variant-numeric: tabular-nums;
+}
+[data-effort-level] {
+  --lvl: var(--green); --lvl-text: var(--green);
+  display: inline-flex; align-items: center; min-height: 24px; padding: 2px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; line-height: 1.2; white-space: nowrap;
+  color: var(--lvl-text);
+  background: color-mix(in srgb, var(--lvl) 14%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--lvl) 40%, transparent);
+}
+:is([data-day-effort], [data-effort-chip])[data-level="moderado"] [data-effort-level] { --lvl: var(--amber); --lvl-text: var(--amber-text); }
+:is([data-day-effort], [data-effort-chip])[data-level="exigente"] [data-effort-level] { --lvl: var(--coral); --lvl-text: var(--coral-text); }
+:is([data-day-effort], [data-effort-chip])[data-level="muy-exigente"] [data-effort-level] { color: var(--on-c); background: var(--coral); border-color: var(--coral); }
+[data-effort-detail] { margin: 4px 0 0; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+
+[data-stop-btn] {
+  display: grid; grid-template-columns: 28px 46px minmax(0, 1fr); align-items: center; gap: 10px;
+  width: 100%; min-height: 44px; padding: 6px 8px; border: 0; border-radius: 10px;
+  background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+  transition: background-color .2s ease;
+}
+@media (hover: hover) { [data-stop-btn]:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); } }
+[data-stop-btn][data-active] { background: color-mix(in srgb, var(--coral) 14%, transparent); }
+[data-stop-n] {
+  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--coral); color: var(--on-c); border: 2px solid var(--coral);
+  font-size: 13px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums;
+}
+[data-stop-btn][data-optional] [data-stop-n] { background: var(--surface); color: var(--coral-text); border-style: dashed; }
+[data-stop-time] { font-size: 13px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+[data-stop-label] { font-size: 14.5px; line-height: 1.35; }
+[data-stop-opt] { font-size: 12.5px; color: var(--muted); }
+
+/* Tramo entre dos paradas: trazo del color del modo bajo el número y enlace a Google Maps */
+[data-leg-row] {
+  display: flex; align-items: center; gap: 8px;
+  margin: 0 0 0 21px; padding: 0 8px 0 19px;
+  border-left: 3px solid var(--leg-walk);
+  font-size: 12.5px; color: var(--muted);
+}
+[data-leg-row][data-mode="taxi"] { border-left-color: var(--leg-taxi); }
+[data-leg-row][data-mode="bus"] { border-left: 4px double var(--leg-bus); padding-left: 18px; }
+/* Dos paradas en el mismo sitio: sin trazo en el mapa, aquí un hilo punteado neutro */
+[data-leg-row][data-same] { min-height: 32px; border-left: 3px dotted color-mix(in srgb, var(--muted) 50%, transparent); }
+[data-leg-row][data-mode="transit"] { border-left: 3px dashed var(--leg-transit); }
+[data-leg-row] a {
+  display: inline-flex; align-items: center; min-height: 40px; margin-left: auto; padding: 0 4px;
+  color: var(--ink); font-weight: 700; white-space: nowrap;
+  text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 35%, transparent);
+  text-underline-offset: 3px;
+}
+
+/* Markers de parada (DOM de MapLibre): número en un círculo; las opcionales, borde discontinuo */
+[data-stop-marker] {
+  display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+  background: var(--coral); color: var(--on-c);
+  border: 2px solid var(--surface);
+  box-shadow: 0 1px 4px rgba(0,0,0,.4);
+  font: 700 13px/1 var(--font-sans); font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+[data-stop-marker][data-optional] {
+  background: var(--surface); color: var(--coral-text);
+  border: 2px dashed var(--coral);
+}
+[data-stop-marker][data-active] { box-shadow: 0 0 0 3px var(--focus-ring), 0 1px 4px rgba(0,0,0,.4); z-index: 1; }
+
+/* Ventanas (popups) con los tokens del tema */
+[data-day-map] .day-popup .maplibregl-popup-content {
+  padding: 12px 34px 10px 14px; border-radius: 12px;
+  background: var(--surface); color: var(--body);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent), 0 10px 26px -12px rgba(0,0,0,.5);
+  font-family: var(--font-sans);
+}
+[data-day-map] .day-popup.maplibregl-popup-anchor-bottom .maplibregl-popup-tip,
+[data-day-map] .day-popup.maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip,
+[data-day-map] .day-popup.maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip { border-top-color: var(--surface); }
+[data-day-map] .day-popup.maplibregl-popup-anchor-top .maplibregl-popup-tip,
+[data-day-map] .day-popup.maplibregl-popup-anchor-top-left .maplibregl-popup-tip,
+[data-day-map] .day-popup.maplibregl-popup-anchor-top-right .maplibregl-popup-tip { border-bottom-color: var(--surface); }
+[data-day-map] .day-popup.maplibregl-popup-anchor-left .maplibregl-popup-tip { border-right-color: var(--surface); }
+[data-day-map] .day-popup.maplibregl-popup-anchor-right .maplibregl-popup-tip { border-left-color: var(--surface); }
+[data-day-map] .day-popup .maplibregl-popup-close-button {
+  width: 32px; height: 32px; top: 2px; right: 2px; border-radius: 8px;
+  color: var(--ink); font-size: 20px; line-height: 1;
+}
+[data-day-map] .day-popup .maplibregl-popup-close-button:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: -3px; }
+[data-pop] p { margin: 0; }
+[data-pop-head] { display: flex; align-items: center; gap: 8px; margin-bottom: 4px !important; }
+[data-pop-n] {
+  display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--coral); color: var(--on-c); font-size: 12px; font-weight: 700; line-height: 1;
+}
+[data-pop-time] { font-size: 13px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+[data-pop-opt], [data-pop-leg] {
+  font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+}
+[data-pop-label] { font-size: 14.5px; font-weight: 700; line-height: 1.35; color: var(--ink); }
+[data-pop-note] { margin-top: 4px !important; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+[data-pop-link] {
+  display: flex; align-items: center; min-height: 40px;
+  color: var(--ink); font-size: 13.5px; font-weight: 700;
+  text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--ink) 35%, transparent);
+  text-underline-offset: 3px;
+}
+[data-pop-link] + [data-pop-link] { border-top: 1px solid var(--border); }
+
+/* Escritorio: lista a la derecha del mapa, ambos en tarjetas */
+@media (min-width: 900px) {
+  [data-mapa-top] { padding: 10px 24px 0; }
+  [data-mapa-top] h1 { font-size: 24px; }
+  [data-mapa-days] ul { padding: 8px 24px 14px; }
+  [data-mapa-body] {
+    grid-template-columns: minmax(0, 1fr) 380px; grid-template-rows: minmax(0, 1fr);
+    gap: 16px; padding: 0 24px 24px;
+  }
+  [data-day-map], [data-mapa-side] { border: 1px solid var(--border); border-radius: 16px; }
+  [data-mapa-side] { max-height: none; padding: 10px 10px 72px; }
+}

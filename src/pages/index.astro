@@ -7,7 +7,15 @@
  * de <main> · botón para volver arriba · interruptores flotantes de tema claro/oscuro y de
  * modo neón · la hoja de cada paso del plan (hija directa de <body>: al abrirla, el resto se
  * vuelve inert).
+ *
+ * Cada día de /mapa lleva su mapa dentro del itinerario: Journey recibe esos días (`mapDays`) y
+ * cada uno suma el chip de lo que se anda en la cabecera y el panel del mapa (DayWithMap). Los
+ * datos van en <script id="day-maps-data" type="application/json"> (como en /mapa) y los monta
+ * scripts/day-maps-inline.ts. Estilos: styles/day-map.css (leyenda, insignias, markers y ventanas,
+ * compartidos con /mapa) y styles/day-with-map.css.
  */
+import '@/styles/day-map.css'
+import '@/styles/day-with-map.css'
 import Base from '@/layouts/Base.astro'
 import Hero from '@/components/Hero.astro'
 import RouteSection from '@/components/RouteSection.astro'
@@ -18,10 +26,15 @@ import ThemeToggle from '@/components/ThemeToggle.astro'
 import NeonToggle from '@/components/NeonToggle.astro'
 import StepSheet from '@/components/StepSheet.astro'
 import { tripSummary } from '@/data/trip'
+import { dayMapDays } from '@/features/map/dayMapData'
 
 const trip = tripSummary()
 // Resumen para buscadores y tarjetas al compartir (meta description y Open Graph)
 const description = `Itinerario de ${trip.days} días por Japón en tren (${trip.dateRange}): de Tokio a Kioto y vuelta por ${trip.bases} bases y ${trip.excursions} excursiones, con la ruta en el mapa y el plan día a día.`
+
+const mapDays = dayMapDays()
+// JSON de los días para los mapas: `<` escapado para que ningún texto pueda cerrar el <script>
+const json = JSON.stringify(mapDays).replace(/</g, '\\u003c')
 ---
 
 <Base description={description}>
@@ -29,18 +42,20 @@ const description = `Itinerario de ${trip.days} días por Japón en tren (${trip
   <main>
     <Hero />
     <RouteSection />
-    <Journey />
+    <Journey mapDays={mapDays} />
   </main>
   <SiteFooter />
   <ToTop />
   <ThemeToggle />
   <NeonToggle />
   <StepSheet />
+  <script type="application/json" id="day-maps-data" set:html={json} />
   <script>
     // Comportamiento (Astro lo empaqueta en un único módulo): tema y modo neón, día activo del
     // rail y de la tira de fechas, plan de hoy («Ahora / Después», pasos hechos), hoja de cada
     // paso, «El lugar» bajo demanda, aparición de bloques, botones de navegación, cuenta atrás,
-    // arte diferido y, al llegar a su caja, el mapa (MapLibre en su propio chunk).
+    // arte diferido y, al llegar a su caja, el mapa de la ruta y el de cada día (MapLibre en su
+    // propio chunk).
     import '@/scripts/theme'
     import '@/scripts/journey'
     import '@/scripts/day-plan'
@@ -51,5 +66,6 @@ const description = `Itinerario de ${trip.days} días por Japón en tren (${trip
     import '@/scripts/countdown'
     import '@/scripts/lazy-art'
     import '@/scripts/map'
+    import '@/scripts/day-maps-inline'
   </script>
 </Base>

@@ -1,0 +1,51 @@
+---
+/**
+ * DayAgenda — lo que sigue al hotel en un día (DaySection): reservas del día, notas del día (lo
+ * que vale para todo el día, antes del plan; la hoja del paso no lo repite) y «El plan»
+ * (StepTimeline).
+ */
+import type { Day } from '@/data/types'
+import { reservationsForDay } from '@/data'
+import StepTimeline from '@/components/StepTimeline.astro'
+import Icon from '@/components/Icon.astro'
+
+interface Props {
+  day: Day
+  titleId: string
+}
+
+const { day, titleId } = Astro.props
+const reservations = reservationsForDay(day.id)
+const notes = day.notes ?? []
+---
+
+{
+  reservations.length > 0 && (
+    <ul data-day-res aria-label="Reservas del día">
+      {reservations.map((r) => (
+        <li>
+          <Icon name="ticket" size={18} />
+          <p>
+            <b>Reserva</b> {r.what}
+            <small>{r.how}</small>
+          </p>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+{
+  notes.length > 0 && (
+    <section data-day-notes aria-label="Notas del día">
+      <h3>Notas del día</h3>
+      <ul>
+        {notes.map((n) => (
+          <li>{n}</li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<StepTimeline day={day} titleId={titleId} />

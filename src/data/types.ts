@@ -93,6 +93,32 @@ export interface Step {
   readonly transfer?: Transfer   // the leg done in this step (inter-city move or day-trip outbound)
 }
 
+// ── Day map legs (page /mapa) ───────────────────────────────────────────────
+
+/**
+ * How a leg between two consecutive mapped steps of a day is done on the day map — union
+ * literal (NOT enum). walk gets a real footpath route; taxi and bus (bus, hotel shuttle,
+ * excursion bus) a real road route; transit (train/metro/shinkansen) a straight line.
+ */
+export type LegMode = 'walk' | 'transit' | 'taxi' | 'bus'
+
+/**
+ * Explicit mode of one leg of the day map, only where the itinerary text says so (otherwise
+ * the mode comes from the straight-line distance). `line` names the train/metro/bus line(s) of
+ * the leg (for drawing the real rail path later). `via` forces a walk/road route through
+ * waypoints taken from OpenStreetMap: a street the plan of the day walks along.
+ */
+export interface LegOverride {
+  readonly mode: LegMode
+  readonly line?: string              // 'Línea Hibiya (Ueno → Tsukiji)'
+  readonly via?: readonly LngLat[]    // [lng, lat] waypoints, in order
+  /**
+   * walk only: route along the road network (OSRM car geometry, walking time from the
+   * distance). For a walk along a trunk road with sidewalks that OSM's foot graph leaves out.
+   */
+  readonly alongRoads?: boolean
+}
+
 /**
  * Why a day is planned on that weekday / at that time — union literal (NOT enum).
  * - cierre: closing day or fixed date (market, festival)

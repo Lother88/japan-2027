@@ -1,0 +1,30 @@
+---
+/**
+ * DayNow — «Ahora / Después» de un día (DaySection): tarjeta vacía y oculta; scripts/day-plan.ts
+ * la rellena y la muestra solo en el día de hoy (hora de Japón, o la de la vista previa
+ * ?hoy=&hora=).
+ */
+---
+
+<section data-now hidden aria-label="Ahora y después">
+  <p data-now-head>
+    <span>Hoy · <span data-now-clock></span> en Japón</span>
+    <a data-now-preview hidden href="./">vista previa</a>
+  </p>
+  <div data-now-card>
+    <button type="button" data-now-row="now" aria-haspopup="dialog">
+      <span data-now-k><i aria-hidden="true"></i>Ahora</span>
+      <span data-now-l></span>
+      <span data-now-t></span>
+    </button>
+    <button type="button" data-now-row="next" aria-haspopup="dialog">
+      <span data-now-k></span>
+      <span data-now-l></span>
+      <span data-now-t></span>
+    </button>
+    <p data-now-row="end">
+      <span data-now-k>Después</span>
+      <span data-now-l>Nada más en el plan. A descansar.</span>
+    </p>
+  </div>
+</section>

@@ -1,0 +1,100 @@
+---
+/**
+ * DayWithMap — cuerpo de un día con su mapa (DaySection lo usa cuando recibe `mapDay`).
+ *
+ * Arriba, el contexto del día que vale para las dos vistas: «Ahora / Después» (DayNow) y el
+ * hotel (StayCard). Debajo, dos paneles: el plan (DayAgenda: reservas, notas y «El plan») y el
+ * mapa (DayMapPanel).
+ *  - Escritorio ancho (≥ 1200 px): dos columnas; el plan a la izquierda y el mapa a la derecha,
+ *    sticky mientras se lee el plan del día (las pestañas no se ven).
+ *  - Más estrecho: pestañas «Plan | Mapa» (patrón tabs: role=tablist/tab/tabpanel, flechas,
+ *    Inicio/Fin) sticky bajo la tira de fechas, y los dos paneles lado a lado en un carril con
+ *    scroll-snap horizontal (se pasa de uno a otro deslizando o con las pestañas). El panel que no
+ *    se ve es `inert` y el carril toma el alto del panel visible (scripts/day-maps-inline.ts).
+ * Estilos en styles/day-with-map.css.
+ */
+import type { Day } from '@/data/types'
+import type { DayMapDay } from '@/features/map/dayMapData'
+import { dayAnchor } from '@/features/landing/scroll'
+import DayNow from '@/components/DayNow.astro'
+import StayCard from '@/components/StayCard.astro'
+import DayAgenda from '@/components/DayAgenda.astro'
+import DayMapPanel from '@/components/DayMapPanel.astro'
+
+interface Props {
+  day: Day
+  titleId: string
+  mapDay: DayMapDay
+}
+
+const { day, titleId, mapDay } = Astro.props
+const base = `${dayAnchor(day.id)}-vista`
+---
+
+<div data-dv>
+  <div data-dv-context>
+    {/* «Ahora / Después»: la rellena y la muestra scripts/day-plan.ts en el día de hoy */}
+    <DayNow />
+    <StayCard day={day} />
+  </div>
+
+  <div data-dv-bar>
+    <div data-dv-tabs role="tablist" aria-label="Vista del día">
+      <button type="button" role="tab" id={`${base}-tab-plan`} aria-controls={`${base}-plan`} aria-selected="true" data-dv-tab="plan">
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M9 6h11M9 12h11M9 18h11"></path>
+          <circle cx="4.5" cy="6" r="1"></circle>
+          <circle cx="4.5" cy="12" r="1"></circle>
+          <circle cx="4.5" cy="18" r="1"></circle>
+        </svg>
+        Plan
+      </button>
+      <button
+        type="button"
+        role="tab"
+        id={`${base}-tab-mapa`}
+        aria-controls={`${base}-mapa`}
+        aria-selected="false"
+        tabindex="-1"
+        data-dv-tab="map"
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.9"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5L9 4Z"></path>
+          <path d="M9 4v13.5M15 6.5V20"></path>
+        </svg>
+        Mapa
+      </button>
+    </div>
+  </div>
+
+  <div data-dv-track>
+    <div data-dv-pane="plan" id={`${base}-plan`} role="tabpanel" aria-labelledby={`${base}-tab-plan`}>
+      <DayAgenda day={day} titleId={titleId} />
+    </div>
+    <div data-dv-pane="map" id={`${base}-mapa`} role="tabpanel" aria-labelledby={`${base}-tab-mapa`}>
+      <DayMapPanel mapDay={mapDay} headingId={`${base}-mapa-titulo`} />
+    </div>
+  </div>
+</div>
