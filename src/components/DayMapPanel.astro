@@ -1,0 +1,75 @@
+---
+/**
+ * DayMapPanel — el mapa de un día dentro del itinerario (en DayWithMap).
+ *
+ * Tarjeta con: título «El mapa» y enlace a /mapa?dia=NN (pantalla completa), el resumen de lo que
+ * se anda (mismo marcado que /mapa: pasos, km, nivel y desglose), y la caja del mapa
+ * ([data-day-map], la que espera features/map/dayMap.ts) con la leyenda de los cuatro modos.
+ * scripts/day-maps-inline.ts monta MapLibre en la caja al acercarse (y lo desmonta si hay
+ * demasiados mapas vivos); hasta entonces, o si no se puede (sin WebGL o sin red), la caja
+ * muestra un aviso y la tarjeta sigue con la leyenda, el resumen y el enlace.
+ *
+ * Anti-spoiler (NOSPOIL-04): las paradas del mapa solo llevan hora y etiqueta.
+ */
+import type { DayMapDay } from '@/features/map/dayMapData'
+import { EFFORT_LEVEL_LABELS, effortBreakdown, effortSummary } from '@/features/map/dayEffort'
+import { LEG_MODE_LABELS } from '@/features/map/dayLegs'
+
+interface Props {
+  mapDay: DayMapDay
+  headingId: string
+}
+
+const { mapDay: d, headingId } = Astro.props
+const dayName = `${d.weekday} ${d.dayOfMonth}`
+const fullUrl = `/mapa?dia=${d.id}`
+---
+
+<div data-dv-panel>
+  <div data-dv-head>
+    <h3 id={headingId}>El mapa</h3>
+    <a data-dv-full href={fullUrl}>
+      Ver a pantalla completa<span class="sr-only"> (mapa del {dayName})</span>
+      <svg
+        width="15"
+        height="15"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path>
+      </svg>
+    </a>
+  </div>
+
+  <div data-day-effort={d.id} data-level={d.effort.level}>
+    <p data-effort-main>
+      <span data-effort-figures>{effortSummary(d.effort)}</span>
+      <span data-effort-level>
+        <span class="sr-only">Nivel: </span>
+        {EFFORT_LEVEL_LABELS[d.effort.level]}
+      </span>
+    </p>
+    <p data-effort-detail>{effortBreakdown(d.effort)}</p>
+  </div>
+
+  <div data-day-map data-dv-map={d.id} role="region" aria-label={`Mapa del ${dayName}`}>
+    <ul data-map-legend role="list" aria-label="Leyenda del mapa">
+      <li><span data-legend-swatch="walk" aria-hidden="true"></span>{LEG_MODE_LABELS.walk}</li>
+      <li><span data-legend-swatch="taxi" aria-hidden="true"></span>{LEG_MODE_LABELS.taxi}</li>
+      <li><span data-legend-swatch="bus" aria-hidden="true"></span>{LEG_MODE_LABELS.bus}</li>
+      <li><span data-legend-swatch="transit" aria-hidden="true"></span>{LEG_MODE_LABELS.transit}</li>
+    </ul>
+    {/* Mientras no hay mapa: «cargando» o, si no se puede montar, el aviso con el enlace */}
+    <p data-dv-map-status>Cargando el mapa…</p>
+    <p data-dv-map-fallback hidden>
+      Aquí no se puede mostrar el mapa.
+      <a href={fullUrl}>Abrir el mapa del día</a>
+    </p>
+  </div>
+</div>

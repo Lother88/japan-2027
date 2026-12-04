@@ -1,0 +1,170 @@
+/* ─────────────────────────────────────────────
+   Home — el mapa de cada día dentro del itinerario (la importa src/pages/index.astro). Componentes: DayEffortChip, DayWithMap, DayMapPanel.
+
+   La leyenda, las insignias de nivel, los markers y las ventanas del mapa vienen de
+   styles/day-map.css (los de /mapa); los controles de MapLibre, de index.css ([data-day-map]).
+   Aquí: el chip de la cabecera, la tarjeta del mapa y el reparto plan / mapa:
+    - Escritorio ancho (≥ 1200 px, WIDE_QUERY de scripts/day-maps-inline.ts): el día se ensancha
+      y, bajo la cabecera, el plan a la izquierda y la tarjeta del mapa a la derecha, sticky.
+    - Más estrecho: pestañas «Plan | Mapa» sticky (bajo la tira de fechas en el móvil) y los dos
+      paneles en un carril con scroll-snap horizontal que sangra hasta el borde del día (así no
+      recorta sombras ni anillos de foco). El alto del carril lo pone el script.
+   Colores con los tokens del tema (claro, oscuro y neón) y el tono de la ciudad (--c).
+───────────────────────────────────────────── */
+
+/* ── Chip de lo que se anda (cabecera del día) ── */
+[data-effort-chip] {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px;
+  margin: 12px 0 0;
+  font-size: 14px; font-weight: 700; line-height: 1.3; color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+[data-effort-chip] > svg { flex: none; color: var(--c-ink); }
+
+/* ── Tarjeta del mapa ── */
+[data-dv-panel] {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 10px 14px 14px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--c) 4%, var(--surface));
+  box-shadow: inset 0 0 0 1px var(--c-line), 0 22px 50px -30px rgba(27,42,74,.45);
+}
+[data-dv-head] { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: -4px; }
+/* Misma etiqueta que «El plan» ([data-plan-head] de index.css) */
+[data-dv-head] h3 {
+  margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
+}
+[data-dv-full] {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 2px;
+  color: var(--ink); font-size: 13.5px; font-weight: 700; white-space: nowrap;
+  text-decoration: underline; text-decoration-color: var(--c-line); text-underline-offset: 3px;
+}
+[data-dv-full] > svg { flex: none; color: var(--c-ink); }
+@media (hover: hover) { [data-dv-full]:hover { text-decoration-color: currentColor; } }
+
+/* Resumen de lo que se anda: el de /mapa, sin su separador de lista */
+[data-dv-panel] [data-day-effort] { margin: 0; padding: 0 2px; border-bottom: 0; }
+
+/* Caja del mapa (MapLibre la llena entera); isolate: los z-index de MapLibre no salen de ella */
+[data-dv-panel] [data-day-map] {
+  position: relative; isolation: isolate;
+  height: clamp(320px, 62svh, 560px);
+  border: 1px solid var(--border); border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-sun);
+}
+/* Mientras no hay mapa: «cargando» o el aviso (centrados, bajo la leyenda) */
+:is([data-dv-map-status], [data-dv-map-fallback]) {
+  position: absolute; left: 16px; right: 16px; top: 50%; transform: translateY(-50%);
+  margin: 0; text-align: center;
+  font-size: 14px; line-height: 1.45; color: var(--muted);
+}
+[data-day-map]:is([data-map-ready], [data-map-failed]) [data-dv-map-status] { display: none; }
+[data-dv-map-fallback] a {
+  display: flex; align-items: center; justify-content: center; min-height: 44px;
+  color: var(--ink); font-weight: 700;
+  text-decoration: underline; text-decoration-color: var(--c-line); text-underline-offset: 3px;
+}
+
+/* ── Pestañas y carril (por debajo del escritorio ancho) ── */
+@media (max-width: 1199px) {
+  /* Sangrado del carril y de la barra: el padding lateral de [data-day-inner] (index.css) */
+  [data-day-inner][data-with-map] {
+    --dv-gutter-l: clamp(24px, 5vw, 56px);
+    --dv-gutter-r: clamp(24px, 5vw, 56px);
+    --dv-stick: 0px;
+  }
+
+  [data-dv-bar] {
+    position: sticky; top: var(--dv-stick); z-index: 5;
+    margin: 0 calc(-1 * var(--dv-gutter-r)) 0 calc(-1 * var(--dv-gutter-l));
+    padding: 8px var(--dv-gutter-r) 8px var(--dv-gutter-l);
+    background: rgba(var(--nav-bg), .9);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    backdrop-filter: saturate(1.4) blur(14px);
+  }
+  [data-dv-tabs] {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+    max-width: 340px; padding: 4px;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--ink) 5%, var(--surface));
+    box-shadow: inset 0 0 0 1px var(--border);
+  }
+  [data-dv-tab] {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 42px; padding: 0 14px; border: 0; border-radius: 10px;
+    background: transparent; color: var(--muted);
+    font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer;
+    transition: background-color .2s ease, color .2s ease, transform 160ms var(--ease-out);
+  }
+  [data-dv-tab][aria-selected="true"] {
+    background: var(--c); color: var(--on-c);
+    box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--c) 70%, transparent);
+  }
+  [data-dv-tab]:active { transform: scale(.97); }
+  [data-dv-tab]:focus-visible { outline-offset: 2px; }
+  @media (hover: hover) and (pointer: fine) {
+    [data-dv-tab][aria-selected="false"]:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+  }
+
+  /* Carril: los dos paneles lado a lado; el deslizamiento vertical sigue siendo de la página */
+  [data-dv-track] {
+    display: flex; align-items: flex-start;
+    margin: 0 calc(-1 * var(--dv-gutter-r)) 0 calc(-1 * var(--dv-gutter-l));
+    overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  [data-dv-track]::-webkit-scrollbar { display: none; }
+  [data-dv-pane] {
+    flex: 0 0 100%; min-width: 0;
+    padding: 14px var(--dv-gutter-r) 8px var(--dv-gutter-l);
+    scroll-snap-align: start; scroll-snap-stop: always;
+  }
+}
+@media (max-width: 1199px) and (prefers-reduced-motion: no-preference) {
+  [data-dv-track][data-dv-ready] { transition: height .28s var(--ease-out); }
+}
+@media (max-width: 1199px) and (prefers-reduced-motion: reduce) {
+  [data-dv-tab] { transition: none; }
+}
+/* Móvil: barra bajo la tira de fechas sticky y márgenes de 16 px (como [data-day-inner]) */
+@media (max-width: 860px) {
+  [data-day-inner][data-with-map] {
+    --dv-gutter-l: max(16px, env(safe-area-inset-left));
+    --dv-gutter-r: max(16px, env(safe-area-inset-right));
+    --dv-stick: calc(var(--strip-h) + env(safe-area-inset-top));
+  }
+}
+
+/* ── Escritorio ancho: plan a la izquierda, mapa sticky a la derecha ── */
+@media (min-width: 1200px) {
+  [data-day-inner][data-with-map] { max-width: 1240px; }
+  [data-dv] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(360px, 38%, 460px);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(28px, 3vw, 48px);
+  }
+  [data-dv-context] { grid-area: 1 / 1; }
+  [data-dv-bar] { display: none; }
+  /* Sin carril: los paneles pasan a ser celdas de la rejilla */
+  [data-dv-track] { display: contents; }
+  [data-dv-pane="plan"] { grid-area: 2 / 1; }
+  [data-dv-pane="map"] { grid-column: 2; grid-row: 1 / 3; align-self: start; position: sticky; top: 24px; }
+  [data-dv-panel] { height: min(calc(100vh - 48px), 780px); }
+  [data-dv-panel] [data-day-map] { flex: 1 1 0; height: auto; min-height: 260px; }
+}
+
+/* Alto contraste del sistema: la pestaña elegida no depende del relleno */
+@media (forced-colors: active) {
+  [data-dv-tab][aria-selected="true"] { outline: 2px solid CanvasText; outline-offset: -2px; }
+}
+
+/* ── Neón: tarjeta y pestaña elegida con el brillo del tono de la ciudad ── */
+:root[data-skin="neon"] [data-dv-panel] {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 60%, transparent), 0 0 26px -12px var(--c);
+}
+:root[data-skin="neon"] [data-dv-tab][aria-selected="true"] { box-shadow: 0 0 16px -4px var(--c); }
+:root[data-skin="neon"] [data-effort-chip] > svg { filter: drop-shadow(0 0 4px var(--c)); }

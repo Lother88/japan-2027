@@ -22,22 +22,32 @@
  * el HTML; scripts/lazy-art.ts la rellena con el dibujo de `data-illus-kind` al acercarse.
  * content-visibility:auto solo en la caja (no en la sección): con secciones de altura estimada,
  * el día activo y los saltos a cada día medirían mal.
+ *
+ * Con `mapDay` (los días que salen en /mapa): chip de
+ * lo que se anda en la cabecera (DayEffortChip) y, debajo, DayWithMap (el plan y el mapa del
+ * día con su leyenda y su resumen, en dos columnas o con «Plan | Mapa» en pantallas estrechas).
  */
 import type { Day } from '@/data/types'
-import { hotelForDay, reservationsForDay } from '@/data'
+import type { DayMapDay } from '@/features/map/dayMapData'
+import { hotelForDay } from '@/data'
 import { cityTone, dateParts, getCityMeta, pad2 } from '@/features/landing/theme'
 import { pickIllustration } from '@/features/landing/illustrationKind'
 import { dayAnchor } from '@/features/landing/scroll'
 import { RULE_LABELS, cityName, dayPosition, daySubtitle, mapsUrl } from '@/features/landing/dayView'
-import StepTimeline from '@/components/StepTimeline.astro'
 import StayCard from '@/components/StayCard.astro'
+import DayNow from '@/components/DayNow.astro'
+import DayAgenda from '@/components/DayAgenda.astro'
+import DayEffortChip from '@/components/DayEffortChip.astro'
+import DayWithMap from '@/components/DayWithMap.astro'
 import Icon from '@/components/Icon.astro'
 
 interface Props {
   day: Day
+  /** Datos del mapa del día (si sale en /mapa): con ellos, chip de lo que se anda y mapa del día. */
+  mapDay?: DayMapDay
 }
 
-const { day } = Astro.props
+const { day, mapDay } = Astro.props
 const city = cityName(day.citySlug)
 const kanji = getCityMeta(day.citySlug).kanji
 const date = dateParts(day.date)
@@ -52,8 +62,6 @@ const subtitleParts = daySubtitle(day).split(/(\S+-\S+)/)
 
 const rules = (day.rules ?? []).map((r) => RULE_LABELS[r])
 const hotel = hotelForDay(day.id)
-const reservations = reservationsForDay(day.id)
-const notes = day.notes ?? []
 const illustration = pickIllustration(day.id)
 ---
 
@@ -66,7 +74,7 @@ const illustration = pickIllustration(day.id)
   aria-labelledby={titleId}
   style={`--c:${cityTone(day.citySlug)}`}
 >
-  <div data-day-inner>
+  <div data-day-inner data-with-map={mapDay ? '' : undefined}>
     <div data-day-top>
       <header data-day-head data-reveal>
         <div data-day-lede>
@@ -94,6 +102,7 @@ const illustration = pickIllustration(day.id)
                 </ul>
               )
             }
+            {mapDay && <DayEffortChip effort={mapDay.effort} />}
           </div>
           <span data-day-kanji aria-hidden="true">{kanji}</span>
         </div>
@@ -120,62 +129,17 @@ const illustration = pickIllustration(day.id)
       {illustration && <div data-illus data-illus-kind={illustration} aria-hidden="true"></div>}
     </div>
 
-    {/* «Ahora / Después»: la rellena y la muestra scripts/day-plan.ts en el día de hoy */}
-    <section data-now hidden aria-label="Ahora y después">
-      <p data-now-head>
-        <span>Hoy · <span data-now-clock></span> en Japón</span>
-        <a data-now-preview hidden href="./">vista previa</a>
-      </p>
-      <div data-now-card>
-        <button type="button" data-now-row="now" aria-haspopup="dialog">
-          <span data-now-k><i aria-hidden="true"></i>Ahora</span>
-          <span data-now-l></span>
-          <span data-now-t></span>
-        </button>
-        <button type="button" data-now-row="next" aria-haspopup="dialog">
-          <span data-now-k></span>
-          <span data-now-l></span>
-          <span data-now-t></span>
-        </button>
-        <p data-now-row="end">
-          <span data-now-k>Después</span>
-          <span data-now-l>Nada más en el plan. A descansar.</span>
-        </p>
-      </div>
-    </section>
-
-    <StayCard day={day} />
-
     {
-      reservations.length > 0 && (
-        <ul data-day-res aria-label="Reservas del día">
-          {reservations.map((r) => (
-            <li>
-              <Icon name="ticket" size={18} />
-              <p>
-                <b>Reserva</b> {r.what}
-                <small>{r.how}</small>
-              </p>
-            </li>
-          ))}
-        </ul>
+      mapDay ? (
+        <DayWithMap day={day} titleId={titleId} mapDay={mapDay} />
+      ) : (
+        <Fragment>
+          {/* «Ahora / Después»: la rellena y la muestra scripts/day-plan.ts en el día de hoy */}
+          <DayNow />
+          <StayCard day={day} />
+          <DayAgenda day={day} titleId={titleId} />
+        </Fragment>
       )
     }
-
-    {/* Lo que vale para todo el día, antes del plan (y solo aquí: la hoja del paso no lo repite) */}
-    {
-      notes.length > 0 && (
-        <section data-day-notes aria-label="Notas del día">
-          <h3>Notas del día</h3>
-          <ul>
-            {notes.map((n) => (
-              <li>{n}</li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
-
-    <StepTimeline day={day} titleId={titleId} />
   </div>
 </section>

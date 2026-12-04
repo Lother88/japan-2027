@@ -13,9 +13,13 @@
  * con su «El lugar» plegado. Los <template> no se pintan ni cargan nada hasta que se clonan.
  * Solo llevan lo práctico: el contexto cultural de «El lugar» es JSON aparte
  * (scripts/place.ts, al desplegarlo).
+ *
+ * `mapDays` (opcional; la home lo pasa): los días de /mapa (features/map/dayMapData.ts);
+ * cada día que salga ahí lleva su mapa dentro (DaySection → DayWithMap). Sin él, como siempre.
  */
 import { getZone, itinerary } from '@/data'
 import type { Zone } from '@/data/types'
+import type { DayMapDay } from '@/features/map/dayMapData'
 import { stepId } from '@/features/landing/dayView'
 import DayRail from '@/components/DayRail.astro'
 import DateStrip from '@/components/DateStrip.astro'
@@ -23,6 +27,13 @@ import DaySection from '@/components/DaySection.astro'
 import JourneyIcons from '@/components/JourneyIcons.astro'
 import TransferCard from '@/components/TransferCard.astro'
 import ZoneCard from '@/components/ZoneCard.astro'
+
+interface Props {
+  mapDays?: readonly DayMapDay[]
+}
+
+const { mapDays } = Astro.props
+const mapDayById = new Map((mapDays ?? []).map((d) => [d.id, d]))
 
 const zoneIds = [...new Set(itinerary.flatMap((d) => d.steps.flatMap((s) => (s.zoneId ? [s.zoneId] : []))))]
 const zones = zoneIds.map((id) => getZone(id)).filter((z): z is Zone => z !== undefined)
@@ -35,7 +46,7 @@ const transfers = itinerary.flatMap((d) => d.steps.flatMap((s, i) => (s.transfer
 
   <div data-days>
     <DateStrip days={itinerary} />
-    {itinerary.map((day) => <DaySection day={day} />)}
+    {itinerary.map((day) => <DaySection day={day} mapDay={mapDayById.get(day.id)} />)}
   </div>
 
   {
